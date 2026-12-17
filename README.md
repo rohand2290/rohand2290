@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Hey, I'm Rohan 👋</h1>
+<h1>Hey, I'm Rohan</h1>
 
 <p><em>Math & CS @ UCLA · building distributed systems for healthcare & lab automation</em></p>
 
@@ -16,12 +16,12 @@
 
 ## About
 
-I'm a student at UCLA studying Math/CS. My love for technology and programming started when I installed [Lubuntu](https://lubuntu.me/) on my mom's old Dell Inspiron from 2006 and got to mess around with a Linux terminal. Later on, I built small-scale scripts to automate tasks and dabbled in making Discord bots and social-media-style web apps with Spring Boot and React early on in high school. Eventually these small-scale coding projects became more of a passive activity I pursued, as I put more of my effort into polishing my high school profile.
+I'm a student at UCLA studying Math/CS. My love for technology and programming started when I installed [Lubuntu](https://lubuntu.me/) on my mom's old Dell Inspiron from 2006 and got to mess around with a Linux terminal. In high school I wrote small scripts to automate tasks and dabbled in Discord bots and social-media-style web apps with Spring Boot and React. Eventually those projects became something I did on the side, as I put more of my effort into polishing my high school profile.
 
-Starting off college, I was a premed student with my eyes set on psychiatry or something involving the mind. I realized I actually liked numbers and code more than biology and anatomy. Now I'm interested in using the same Spring Boot stack to architect high-performance, distributed systems, currently specializing in healthcare administration and electronic health records (EHRs), as well as potential work with lab automation and blogging systems. Occasionally, I'll also enjoy the occasional "dumb" pet-project, like a message broker in [Lean](https://lean-lang.org/).
+I started college as a premed student with my eyes set on psychiatry or something involving the mind, then realized I liked numbers and code more than biology and anatomy. Now I'm interested in using the same Spring Boot stack to build high-performance distributed systems. Right now that means healthcare administration and electronic health records (EHRs), and I'd like to work on lab automation and blogging systems too. I also enjoy the occasional "dumb" pet project, like a message broker in [Lean](https://lean-lang.org/).
 
 > [!NOTE]
-> I tend to think about software as the composition of individual parts, each specialized in its own function. This stems from my experience with Unix and the Unix philosophy of composable, minimal tools which can work together to solve large-scale problems. It lends itself well to large-scale systems and infrastructure, where things get decomposed into microservices that communicate with each other and scale up or down according to load.
+> I tend to think about software as the composition of individual parts, each specialized in its own function. That comes from using Unix and its philosophy of small, composable tools that work together on bigger problems. The same idea carries over to large systems and infrastructure, where things get split into microservices that talk to each other and scale up or down with load.
 
 ## Experience
 
@@ -85,4 +85,4 @@ Starting off college, I was a premed student with my eyes set on psychiatry or s
 
 ## Outside of code
 
-📚 Reading about history & geopolitics &nbsp;·&nbsp; ✍️ Writing articles &nbsp;·&nbsp; 🏋️ Lifting &nbsp;·&nbsp; 🤝 Volunteering at local shelters & nonprofits &nbsp;·&nbsp; 🥾 Hiking
+Reading about history & geopolitics &nbsp;·&nbsp; Writing articles &nbsp;·&nbsp; Lifting &nbsp;·&nbsp; Volunteering at local shelters & nonprofits &nbsp;·&nbsp; Hiking
