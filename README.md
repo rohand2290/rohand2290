@@ -47,7 +47,7 @@ I started college as a premed student with my eyes set on psychiatry or somethin
       <code>Rust</code> <code>wgpu</code> <code>Metal</code> <code>PDFKit</code> <code>AppKit</code> <code>SQLite</code>
     </td>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/rohand2290">ProteinLens</a></h3>
+      <h3><a href="https://github.com/rohand2290/proteinlens">ProteinLens</a></h3>
       Spectral graph analysis on protein-protein interaction networks, using Laplacian construction and eigenvector embedding over STRING DB, validated against known clusters.
       <br/><br/>
       <code>Spring Boot</code> <code>Kafka</code> <code>Neo4j</code> <code>Docker</code> <code>AWS</code> <code>Kubernetes</code>
