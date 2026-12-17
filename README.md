@@ -40,46 +40,16 @@ I started college as a premed student with my eyes set on psychiatry or somethin
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/rohand2290/quire">Quire</a></h3>
-      Fast, keyboard-driven PDF reader for macOS with vim keys, reference previews, split view and highlights.
-      <br/><br/>
-      <code>Rust</code> <code>wgpu</code> <code>Metal</code> <code>PDFKit</code> <code>AppKit</code> <code>SQLite</code>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/rohand2290/proteinlens">ProteinLens</a></h3>
-      Spectral graph analysis on protein-protein interaction networks, using Laplacian construction and eigenvector embedding over STRING DB, validated against known clusters.
-      <br/><br/>
-      <code>Spring Boot</code> <code>Kafka</code> <code>Neo4j</code> <code>Docker</code> <code>AWS</code> <code>Kubernetes</code>
-    </td>
+    <td width="50%" valign="top"><b><a href="https://github.com/rohand2290/quire">Quire</a></b>: Fast, keyboard-driven PDF reader for macOS with vim keys, reference previews, split view and highlights.<br/><sub>Rust · wgpu · Metal · PDFKit · AppKit · SQLite</sub></td>
+    <td width="50%" valign="top"><b><a href="https://github.com/rohand2290/proteinlens">ProteinLens</a></b>: Spectral graph analysis on protein-protein interaction networks, using Laplacian construction and eigenvector embedding over STRING DB, validated against known clusters.<br/><sub>Spring Boot · Kafka · Neo4j · Docker · AWS · Kubernetes</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/schemaloom">SchemaLoom</a></h3>
-      Schema-first LLM extraction pipelines that turn unstructured text into validated JSON DAGs via Gemini/LangChain.
-      <br/><br/>
-      <code>TypeScript</code> <code>Zod</code> <code>Docker</code> <code>Hono</code> <code>LangChain</code> <code>Gemini</code>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Bruin-Bites">BruinBites</a></h3>
-      Campus app for finding food deals and generating cheap recipes on the fly with RAG.
-      <br/><br/>
-      <code>JavaScript</code> <code>Gemini</code> <code>LangChain</code> <code>Axios</code>
-    </td>
+    <td width="50%" valign="top"><b><a href="https://github.com/schemaloom">SchemaLoom</a></b>: Schema-first LLM extraction pipelines that turn unstructured text into validated JSON DAGs via Gemini/LangChain.<br/><sub>TypeScript · Zod · Docker · Hono · LangChain · Gemini</sub></td>
+    <td width="50%" valign="top"><b><a href="https://github.com/Bruin-Bites">BruinBites</a></b>: Campus app for finding food deals and generating cheap recipes on the fly with RAG.<br/><sub>JavaScript · Gemini · LangChain · Axios</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/rohand2290/cytoscape-data-pipeline">CytoFlow</a></h3>
-      Pipeline turning pathway/disease queries into SVGs and <code>.cyjs</code> files via headless Cytoscape.
-      <br/><br/>
-      <code>FastAPI</code> <code>Docker</code> <code>Java</code> <code>py4cytoscape</code>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/rohand2290/glutothyination-db">Glutaview</a></h3>
-      Frontend for browsing proteins involved in glutathionylation.
-      <br/><br/>
-      <code>Next.js</code> <code>TypeScript</code> <code>Jupyter</code>
-    </td>
+    <td width="50%" valign="top"><b><a href="https://github.com/rohand2290/cytoscape-data-pipeline">CytoFlow</a></b>: Pipeline turning pathway/disease queries into SVGs and <code>.cyjs</code> files via headless Cytoscape.<br/><sub>FastAPI · Docker · Java · py4cytoscape</sub></td>
+    <td width="50%" valign="top"><b><a href="https://github.com/rohand2290/glutothyination-db">Glutaview</a></b>: Frontend for browsing proteins involved in glutathionylation.<br/><sub>Next.js · TypeScript · Jupyter</sub></td>
   </tr>
 </table>
 
