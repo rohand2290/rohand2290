@@ -6,13 +6,18 @@
 
 <a href="https://rdesh.xyz"><img src="https://img.shields.io/badge/rdesh.xyz-1f2328?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"/></a>&nbsp;<a href="https://www.linkedin.com/in/rohan-deshpande-423b36235/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yMC40NSAyMC40NWgtMy41NXYtNS41N2MwLTEuMzMtLjAzLTMuMDQtMS44NS0zLjA0LTEuODUgMC0yLjE0IDEuNDUtMi4xNCAyLjk0djUuNjdIOS4zNVY5aDMuNDF2MS41NmguMDVjLjQ4LS45IDEuNjQtMS44NSAzLjM3LTEuODUgMy42IDAgNC4yNyAyLjM3IDQuMjcgNS40NnY2LjI4ek01LjM0IDcuNDNhMi4wNiAyLjA2IDAgMSAxIDAtNC4xMiAyLjA2IDIuMDYgMCAwIDEgMCA0LjEyek03LjEyIDIwLjQ1SDMuNTZWOWgzLjU2djExLjQ1ek0yMi4yMiAwSDEuNzdDLjc5IDAgMCAuNzcgMCAxLjczdjIwLjU0QzAgMjMuMjMuNzkgMjQgMS43NyAyNGgyMC40NWMuOTggMCAxLjc4LS43NyAxLjc4LTEuNzNWMS43M0MyNCAuNzcgMjMuMiAwIDIyLjIyIDB6Ii8%2BPC9zdmc%2B" alt="LinkedIn"/></a>
 
-<br/><br/>
-
-<img src="https://skillicons.dev/icons?i=java,spring,rust,ts,kafka,docker,kubernetes&theme=dark&perline=7" alt="Java, Spring Boot, Rust, TypeScript, Kafka, Docker, Kubernetes"/>
-
 </div>
 
 <br/>
+
+## Code graph
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/code-graph-dark.svg">
+  <img src="assets/code-graph-light.svg" alt="Animated graph of every public repository since 2019, linked to the languages it is written in and grouped by spectral clustering">
+</picture>
+
+Every public repo I've made since 2019, linked to the languages it's written in. The groups come from spectral clustering on the graph's Laplacian, the same math behind ProteinLens. A [GitHub Action](.github/workflows/code-graph.yml) rebuilds it every week with [`scripts/codegraph.py`](scripts/codegraph.py), so new projects show up on their own.
 
 ## About
 
@@ -52,15 +57,6 @@ I started college as a premed student with my eyes set on psychiatry or somethin
     <td width="50%" valign="top"><b><a href="https://github.com/rohand2290/glutothyination-db">Glutaview</a></b>: Frontend for browsing proteins involved in glutathionylation.<br/><sub>Next.js · TypeScript · Jupyter</sub></td>
   </tr>
 </table>
-
-## Code graph
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/code-graph-dark.svg">
-  <img src="assets/code-graph-light.svg" alt="Animated graph of every public repository since 2019, linked to the languages it is written in and grouped by spectral clustering">
-</picture>
-
-Every public repo I've made since 2019, linked to the languages it's written in. The groups come from spectral clustering on the graph's Laplacian, the same math behind ProteinLens. A [GitHub Action](.github/workflows/code-graph.yml) rebuilds it every week with [`scripts/codegraph.py`](scripts/codegraph.py), so new projects show up on their own.
 
 ## Outside of code
 
