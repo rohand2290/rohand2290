@@ -22,6 +22,7 @@ import json
 import math
 import os
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime
 from html import escape
@@ -72,6 +73,8 @@ def gh(path):
 
 
 def repo_entry(full, r):
+    if r.get("private") or r.get("visibility", "public") != "public":
+        return None  # never publish anything about a private repo
     langs = gh(f"/repos/{full}/languages")
     if langs:
         return {"name": full, "created": r["created_at"], "pushed": r["pushed_at"], "langs": langs}
@@ -94,7 +97,12 @@ def fetch(user, cfg):
             e["name"] = r["name"]
             out.append(e)
     for full in cfg.get("extra", []) + [m for ms in cfg.get("merge", {}).values() for m in ms]:
-        e = repo_entry(full, gh(f"/repos/{full}"))
+        try:
+            meta = gh(f"/repos/{full}")
+        except urllib.error.HTTPError as err:
+            print(f"skipping {full}: HTTP {err.code}", file=sys.stderr)
+            continue
+        e = repo_entry(full, meta)
         if e:
             out.append(e)
     return out

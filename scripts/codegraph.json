@@ -1,5 +1,5 @@
 {
-  "_comment": "Controls what the code graph shows. 'featured' repos get large labeled nodes (key = repo or merged name, value = label). 'merge' combines several repos into one node. 'extra' pulls in repos you don't own. 'hide' drops repos entirely; everything else appears as a small unlabeled dot.",
+  "_comment": "Controls what the code graph shows. 'featured' repos get large labeled nodes (key = repo or merged name, value = label). 'merge' combines several repos into one node. 'extra' pulls in repos you don't own. 'hide' drops repos entirely; everything else appears as a small unlabeled dot. Private repos are always skipped.",
   "featured": {
     "quire": "Quire",
     "proteinlens": "ProteinLens",
@@ -8,7 +8,6 @@
     "BruinBites": "BruinBites",
     "cytoscape-data-pipeline": "CytoFlow",
     "glutothyination-db": "Glutaview",
-    "1VetsEZ/ez-db-api": "ez-db-api (VetsEZ)",
     "citewise": "citewise",
     "vitalsync": "vitalsync",
     "demograph": "demograph",
@@ -17,14 +16,31 @@
     "hextec": "hextec"
   },
   "merge": {
-    "SchemaLoom": ["schemaloom/core", "schemaloom/cli"],
-    "BruinBites": ["Bruin-Bites/backend", "Bruin-Bites/frontend"]
+    "SchemaLoom": [
+      "schemaloom/core",
+      "schemaloom/cli"
+    ],
+    "BruinBites": [
+      "Bruin-Bites/frontend"
+    ]
   },
-  "extra": ["1VetsEZ/ez-db-api"],
+  "extra": [],
   "hide": [
-    "accountsystemreact", "bootstrapexample", "demo-social-network", "expressbase64",
-    "expressweather", "gov-app", "hackstoga-proj", "installtoolchain", "MavenWebScraper",
-    "nodejschattingapplication", "nodejsgenderapp", "nodejsnoteapp", "plaza",
-    "video-uploader-backend", "vimconfig", "weatherapp"
+    "accountsystemreact",
+    "bootstrapexample",
+    "demo-social-network",
+    "expressbase64",
+    "expressweather",
+    "gov-app",
+    "hackstoga-proj",
+    "installtoolchain",
+    "MavenWebScraper",
+    "nodejschattingapplication",
+    "nodejsgenderapp",
+    "nodejsnoteapp",
+    "plaza",
+    "video-uploader-backend",
+    "vimconfig",
+    "weatherapp"
   ]
 }

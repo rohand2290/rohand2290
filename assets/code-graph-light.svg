@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-labelledby="t d">
-<title id="t">Spectral code graph of 32 repositories</title>
-<desc id="f">Featured: hextec, compose, Glutaview, CytoFlow, SchemaLoom, BruinBites, ez-db-api (VetsEZ), vitalsync, ProteinLens, chip8monad, spectrolith, citewise, demograph, Quire.</desc>
-<desc id="d">Bipartite graph of repositories and languages, grouped into 4 spectral clusters: TypeScript · HTML; Zig · Nix; JavaScript · HTML; Java · TypeScript; Jupyter Notebook; Haskell; Rust.</desc>
+<title id="t">Spectral code graph of 31 repositories</title>
+<desc id="f">Featured: hextec, compose, Glutaview, CytoFlow, SchemaLoom, BruinBites, vitalsync, ProteinLens, chip8monad, spectrolith, citewise, demograph, Quire.</desc>
+<desc id="d">Bipartite graph of repositories and languages, grouped into 4 spectral clusters: TypeScript · HTML; JavaScript · HTML; Zig · Nix; Java · TypeScript; Jupyter Notebook; Haskell; Rust.</desc>
 <style>
 .n{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.6,1) both}
 .l{animation:fade .6s ease-out both}
@@ -19,159 +19,155 @@
 </style>
 <text x="40" y="34" font-size="15" font-weight="700" fill="#1f2328">~/code-graph</text>
 <text x="40" y="54" font-size="11.5" fill="#59636e">projects since 2019, clustered by the languages they are written in · labeled = featured</text>
-<text class="y" style="animation-delay:0.60s,0.89s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2019</text>
-<text class="y" style="animation-delay:0.89s,2.34s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2020</text>
-<text class="y" style="animation-delay:2.34s,2.63s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2021</text>
-<text class="y" style="animation-delay:2.63s,2.92s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2023</text>
-<text class="y" style="animation-delay:2.92s,3.79s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2024</text>
-<text class="y" style="animation-delay:3.79s,7.28s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2025</text>
-<text class="yl" style="animation-delay:7.28s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2026</text>
+<text class="y" style="animation-delay:0.60s,0.90s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2019</text>
+<text class="y" style="animation-delay:0.90s,2.40s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2020</text>
+<text class="y" style="animation-delay:2.40s,2.70s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2021</text>
+<text class="y" style="animation-delay:2.70s,3.00s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2023</text>
+<text class="y" style="animation-delay:3.00s,3.90s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2024</text>
+<text class="y" style="animation-delay:3.90s,7.20s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2025</text>
+<text class="yl" style="animation-delay:7.20s" x="960" y="48" text-anchor="end" font-size="30" font-weight="700" fill="#d1d9e0">2026</text>
 <g fill="none">
-<path class="e" style="animation-delay:6.12s" pathLength="1" d="M557.2 466.7L565.8 291.7" stroke="#59636e" stroke-opacity="0.33" stroke-width="0.68"/>
-<path class="e" style="animation-delay:3.79s" pathLength="1" d="M590.0 256.8L584.3 150.4" stroke="#bc4c00" stroke-opacity="0.11" stroke-width="0.69"/>
-<path class="e" style="animation-delay:8.44s" pathLength="1" d="M139.9 148.5L217.7 369.5" stroke="#1a7f37" stroke-opacity="0.33" stroke-width="0.70"/>
-<path class="e" style="animation-delay:5.54s" pathLength="1" d="M154.1 391.5L180.4 471.4" stroke="#1a7f37" stroke-opacity="0.34" stroke-width="0.70"/>
-<path class="e" style="animation-delay:1.76s" pathLength="1" d="M471.5 333.0L565.8 291.7" stroke="#bc4c00" stroke-opacity="0.12" stroke-width="0.73"/>
-<path class="e" style="animation-delay:7.86s" pathLength="1" d="M378.2 420.5L217.7 369.5" stroke="#59636e" stroke-opacity="0.36" stroke-width="0.77"/>
-<path class="e" style="animation-delay:3.21s" pathLength="1" d="M536.8 418.5L565.8 291.7" stroke="#59636e" stroke-opacity="0.14" stroke-width="0.83"/>
-<path class="e" style="animation-delay:4.37s" pathLength="1" d="M510.6 304.9L509.5 468.2" stroke="#59636e" stroke-opacity="0.14" stroke-width="0.84"/>
-<path class="e" style="animation-delay:7.86s" pathLength="1" d="M378.2 420.5L509.5 468.2" stroke="#59636e" stroke-opacity="0.39" stroke-width="0.86"/>
-<path class="e" style="animation-delay:0.89s" pathLength="1" d="M205.1 408.3L180.4 471.4" stroke="#1a7f37" stroke-opacity="0.15" stroke-width="0.91"/>
-<path class="e" style="animation-delay:5.54s" pathLength="1" d="M154.1 391.5L81.9 403.1" stroke="#1a7f37" stroke-opacity="0.42" stroke-width="0.95"/>
-<path class="e" style="animation-delay:1.18s" pathLength="1" d="M555.4 203.1L565.8 291.7" stroke="#bc4c00" stroke-opacity="0.16" stroke-width="0.98"/>
-<path class="e" style="animation-delay:5.54s" pathLength="1" d="M154.1 391.5L123.3 445.4" stroke="#1a7f37" stroke-opacity="0.43" stroke-width="0.99"/>
-<path class="e" style="animation-delay:6.70s" pathLength="1" d="M444.0 521.7L509.5 468.2" stroke="#59636e" stroke-opacity="0.44" stroke-width="1.00"/>
-<path class="e" style="animation-delay:2.05s" pathLength="1" d="M519.0 375.6L507.6 254.7" stroke="#59636e" stroke-opacity="0.44" stroke-width="1.01"/>
-<path class="e" style="animation-delay:1.18s" pathLength="1" d="M555.4 203.1L507.6 254.7" stroke="#bc4c00" stroke-opacity="0.19" stroke-width="1.17"/>
-<path class="e" style="animation-delay:1.76s" pathLength="1" d="M471.5 333.0L419.0 455.0" stroke="#59636e" stroke-opacity="0.19" stroke-width="1.18"/>
-<path class="e" style="animation-delay:1.18s" pathLength="1" d="M555.4 203.1L584.3 150.4" stroke="#bc4c00" stroke-opacity="0.20" stroke-width="1.25"/>
-<path class="e" style="animation-delay:9.02s" pathLength="1" d="M458.3 457.0L509.5 468.2" stroke="#59636e" stroke-opacity="0.53" stroke-width="1.26"/>
-<path class="e" style="animation-delay:5.54s" pathLength="1" d="M154.1 391.5L217.7 369.5" stroke="#1a7f37" stroke-opacity="0.56" stroke-width="1.35"/>
-<path class="e" style="animation-delay:1.76s" pathLength="1" d="M471.5 333.0L507.6 254.7" stroke="#bc4c00" stroke-opacity="0.24" stroke-width="1.49"/>
-<path class="e" style="animation-delay:9.02s" pathLength="1" d="M458.3 457.0L419.0 455.0" stroke="#8250df" stroke-opacity="0.62" stroke-width="1.54"/>
-<path class="e" style="animation-delay:7.86s" pathLength="1" d="M378.2 420.5L419.0 455.0" stroke="#8250df" stroke-opacity="0.70" stroke-width="1.77"/>
-<path class="e" style="animation-delay:2.05s" pathLength="1" d="M519.0 375.6L509.5 468.2" stroke="#0969da" stroke-opacity="0.71" stroke-width="1.79"/>
-<path class="e" style="animation-delay:6.70s" pathLength="1" d="M444.0 521.7L419.0 455.0" stroke="#8250df" stroke-opacity="0.71" stroke-width="1.80"/>
-<path class="e" style="animation-delay:0.89s" pathLength="1" d="M205.1 408.3L217.7 369.5" stroke="#1a7f37" stroke-opacity="0.30" stroke-width="1.89"/>
-<path class="e" style="animation-delay:4.37s" pathLength="1" d="M510.6 304.9L507.6 254.7" stroke="#bc4c00" stroke-opacity="0.31" stroke-width="1.96"/>
-<path class="e" style="animation-delay:3.21s" pathLength="1" d="M536.8 418.5L509.5 468.2" stroke="#0969da" stroke-opacity="0.31" stroke-width="1.97"/>
-<path class="e" style="animation-delay:8.44s" pathLength="1" d="M139.9 148.5L126.6 105.0" stroke="#1a7f37" stroke-opacity="0.82" stroke-width="2.10"/>
-<path class="e" style="animation-delay:3.79s" pathLength="1" d="M590.0 256.8L565.8 291.7" stroke="#bc4c00" stroke-opacity="0.34" stroke-width="2.11"/>
-<path class="e" style="animation-delay:6.12s" pathLength="1" d="M557.2 466.7L509.5 468.2" stroke="#0969da" stroke-opacity="0.82" stroke-width="2.12"/>
+<path class="e" style="animation-delay:6.30s" pathLength="1" d="M570.7 372.8L565.9 225.3" stroke="#59636e" stroke-opacity="0.33" stroke-width="0.68"/>
+<path class="e" style="animation-delay:3.90s" pathLength="1" d="M590.0 191.8L575.4 105.0" stroke="#1a7f37" stroke-opacity="0.11" stroke-width="0.69"/>
+<path class="e" style="animation-delay:8.40s" pathLength="1" d="M86.9 519.7L197.6 362.5" stroke="#bc4c00" stroke-opacity="0.33" stroke-width="0.70"/>
+<path class="e" style="animation-delay:5.70s" pathLength="1" d="M139.5 303.8L137.2 392.7" stroke="#bc4c00" stroke-opacity="0.34" stroke-width="0.70"/>
+<path class="e" style="animation-delay:1.80s" pathLength="1" d="M464.5 274.0L565.9 225.3" stroke="#1a7f37" stroke-opacity="0.12" stroke-width="0.73"/>
+<path class="e" style="animation-delay:7.80s" pathLength="1" d="M371.6 364.8L197.6 362.5" stroke="#59636e" stroke-opacity="0.36" stroke-width="0.77"/>
+<path class="e" style="animation-delay:3.30s" pathLength="1" d="M545.4 335.2L565.9 225.3" stroke="#59636e" stroke-opacity="0.14" stroke-width="0.83"/>
+<path class="e" style="animation-delay:4.50s" pathLength="1" d="M506.8 248.1L519.7 381.4" stroke="#59636e" stroke-opacity="0.14" stroke-width="0.84"/>
+<path class="e" style="animation-delay:7.80s" pathLength="1" d="M371.6 364.8L519.7 381.4" stroke="#59636e" stroke-opacity="0.39" stroke-width="0.86"/>
+<path class="e" style="animation-delay:0.90s" pathLength="1" d="M177.1 385.3L137.2 392.7" stroke="#bc4c00" stroke-opacity="0.15" stroke-width="0.91"/>
+<path class="e" style="animation-delay:5.70s" pathLength="1" d="M139.5 303.8L85.0 215.1" stroke="#bc4c00" stroke-opacity="0.42" stroke-width="0.95"/>
+<path class="e" style="animation-delay:1.20s" pathLength="1" d="M547.4 154.6L565.9 225.3" stroke="#1a7f37" stroke-opacity="0.16" stroke-width="0.98"/>
+<path class="e" style="animation-delay:5.70s" pathLength="1" d="M139.5 303.8L94.1 299.0" stroke="#bc4c00" stroke-opacity="0.43" stroke-width="0.99"/>
+<path class="e" style="animation-delay:2.10s" pathLength="1" d="M519.5 305.6L498.8 206.5" stroke="#59636e" stroke-opacity="0.44" stroke-width="1.01"/>
+<path class="e" style="animation-delay:1.20s" pathLength="1" d="M547.4 154.6L498.8 206.5" stroke="#1a7f37" stroke-opacity="0.19" stroke-width="1.17"/>
+<path class="e" style="animation-delay:1.80s" pathLength="1" d="M464.5 274.0L414.1 377.3" stroke="#59636e" stroke-opacity="0.19" stroke-width="1.18"/>
+<path class="e" style="animation-delay:1.20s" pathLength="1" d="M547.4 154.6L575.4 105.0" stroke="#1a7f37" stroke-opacity="0.20" stroke-width="1.25"/>
+<path class="e" style="animation-delay:9.00s" pathLength="1" d="M458.7 404.6L519.7 381.4" stroke="#59636e" stroke-opacity="0.53" stroke-width="1.26"/>
+<path class="e" style="animation-delay:5.70s" pathLength="1" d="M139.5 303.8L197.6 362.5" stroke="#bc4c00" stroke-opacity="0.56" stroke-width="1.35"/>
+<path class="e" style="animation-delay:1.80s" pathLength="1" d="M464.5 274.0L498.8 206.5" stroke="#1a7f37" stroke-opacity="0.24" stroke-width="1.49"/>
+<path class="e" style="animation-delay:9.00s" pathLength="1" d="M458.7 404.6L414.1 377.3" stroke="#0969da" stroke-opacity="0.62" stroke-width="1.54"/>
+<path class="e" style="animation-delay:7.80s" pathLength="1" d="M371.6 364.8L414.1 377.3" stroke="#0969da" stroke-opacity="0.70" stroke-width="1.77"/>
+<path class="e" style="animation-delay:2.10s" pathLength="1" d="M519.5 305.6L519.7 381.4" stroke="#8250df" stroke-opacity="0.71" stroke-width="1.79"/>
+<path class="e" style="animation-delay:0.90s" pathLength="1" d="M177.1 385.3L197.6 362.5" stroke="#bc4c00" stroke-opacity="0.30" stroke-width="1.89"/>
+<path class="e" style="animation-delay:4.50s" pathLength="1" d="M506.8 248.1L498.8 206.5" stroke="#1a7f37" stroke-opacity="0.31" stroke-width="1.96"/>
+<path class="e" style="animation-delay:3.30s" pathLength="1" d="M545.4 335.2L519.7 381.4" stroke="#8250df" stroke-opacity="0.31" stroke-width="1.97"/>
+<path class="e" style="animation-delay:8.40s" pathLength="1" d="M86.9 519.7L67.0 550.0" stroke="#bc4c00" stroke-opacity="0.82" stroke-width="2.10"/>
+<path class="e" style="animation-delay:3.90s" pathLength="1" d="M590.0 191.8L565.9 225.3" stroke="#1a7f37" stroke-opacity="0.34" stroke-width="2.11"/>
+<path class="e" style="animation-delay:6.30s" pathLength="1" d="M570.7 372.8L519.7 381.4" stroke="#8250df" stroke-opacity="0.82" stroke-width="2.12"/>
 <path class="e" style="animation-delay:0.60s" pathLength="1" d="M750.0 437.2L750.0 397.2" stroke="#818b98" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:1.47s" pathLength="1" d="M397.8 459.0L419.0 455.0" stroke="#8250df" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:2.34s" pathLength="1" d="M890.0 437.2L890.0 397.2" stroke="#818b98" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:2.63s" pathLength="1" d="M61.9 428.9L81.9 403.1" stroke="#1a7f37" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:2.92s" pathLength="1" d="M515.5 519.8L509.5 468.2" stroke="#0969da" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:3.50s" pathLength="1" d="M60.0 385.3L81.9 403.1" stroke="#1a7f37" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:4.08s" pathLength="1" d="M782.5 251.2L820.0 211.2" stroke="#9a6700" stroke-opacity="0.85" stroke-width="2.20"/>
-<path class="e" style="animation-delay:4.66s" pathLength="1" d="M536.6 550.0L509.5 468.2" stroke="#0969da" stroke-opacity="0.85" stroke-width="2.20"/>
-<path class="e" style="animation-delay:4.95s" pathLength="1" d="M745.0 158.2L820.0 118.2" stroke="#cf222e" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:5.25s" pathLength="1" d="M820.0 158.2L820.0 118.2" stroke="#cf222e" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:5.83s" pathLength="1" d="M895.0 158.2L820.0 118.2" stroke="#cf222e" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:6.41s" pathLength="1" d="M506.2 174.5L507.6 254.7" stroke="#bc4c00" stroke-opacity="0.85" stroke-width="2.20"/>
-<path class="e" style="animation-delay:6.99s" pathLength="1" d="M820.0 530.2L820.0 490.2" stroke="#818b98" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:7.28s" pathLength="1" d="M390.4 516.7L419.0 455.0" stroke="#8250df" stroke-opacity="0.85" stroke-width="2.20"/>
-<path class="e" style="animation-delay:7.57s" pathLength="1" d="M530.1 489.9L509.5 468.2" stroke="#0969da" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:8.15s" pathLength="1" d="M857.5 251.2L820.0 211.2" stroke="#9a6700" stroke-opacity="0.85" stroke-width="2.20"/>
-<path class="e" style="animation-delay:8.73s" pathLength="1" d="M499.9 516.0L509.5 468.2" stroke="#0969da" stroke-opacity="0.35" stroke-width="2.20"/>
-<path class="e" style="animation-delay:9.31s" pathLength="1" d="M782.5 344.2L820.0 304.2" stroke="#1b7c83" stroke-opacity="0.85" stroke-width="2.20"/>
+<path class="e" style="animation-delay:1.50s" pathLength="1" d="M394.4 389.7L414.1 377.3" stroke="#0969da" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:2.40s" pathLength="1" d="M890.0 437.2L890.0 397.2" stroke="#818b98" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:2.70s" pathLength="1" d="M60.0 202.3L85.0 215.1" stroke="#bc4c00" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:3.00s" pathLength="1" d="M542.1 399.9L519.7 381.4" stroke="#8250df" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:3.60s" pathLength="1" d="M77.6 176.8L85.0 215.1" stroke="#bc4c00" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:4.20s" pathLength="1" d="M782.5 251.2L820.0 211.2" stroke="#9a6700" stroke-opacity="0.85" stroke-width="2.20"/>
+<path class="e" style="animation-delay:4.80s" pathLength="1" d="M550.8 446.6L519.7 381.4" stroke="#8250df" stroke-opacity="0.85" stroke-width="2.20"/>
+<path class="e" style="animation-delay:5.10s" pathLength="1" d="M745.0 158.2L820.0 118.2" stroke="#cf222e" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:5.40s" pathLength="1" d="M820.0 158.2L820.0 118.2" stroke="#cf222e" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:6.00s" pathLength="1" d="M895.0 158.2L820.0 118.2" stroke="#cf222e" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:6.60s" pathLength="1" d="M490.6 141.4L498.8 206.5" stroke="#1a7f37" stroke-opacity="0.85" stroke-width="2.20"/>
+<path class="e" style="animation-delay:6.90s" pathLength="1" d="M820.0 530.2L820.0 490.2" stroke="#818b98" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:7.20s" pathLength="1" d="M393.2 437.2L414.1 377.3" stroke="#0969da" stroke-opacity="0.85" stroke-width="2.20"/>
+<path class="e" style="animation-delay:7.50s" pathLength="1" d="M506.9 417.1L519.7 381.4" stroke="#8250df" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:8.10s" pathLength="1" d="M857.5 251.2L820.0 211.2" stroke="#9a6700" stroke-opacity="0.85" stroke-width="2.20"/>
+<path class="e" style="animation-delay:8.70s" pathLength="1" d="M523.8 426.7L519.7 381.4" stroke="#8250df" stroke-opacity="0.35" stroke-width="2.20"/>
+<path class="e" style="animation-delay:9.30s" pathLength="1" d="M782.5 344.2L820.0 304.2" stroke="#1b7c83" stroke-opacity="0.85" stroke-width="2.20"/>
 <path class="e" style="animation-delay:9.60s" pathLength="1" d="M857.5 344.2L820.0 304.2" stroke="#1b7c83" stroke-opacity="0.85" stroke-width="2.20"/>
 </g>
 <circle class="n" style="animation-delay:0.60s" cx="750.0" cy="437.2" r="3.1" fill="#818b98" fill-opacity=".55"><title>cecubetimer (2019)</title></circle>
-<circle class="n" style="animation-delay:0.89s" cx="205.1" cy="408.3" r="2.3" fill="#1a7f37" fill-opacity=".55"><title>ppkgbeta (2020)</title></circle>
-<circle class="n" style="animation-delay:1.18s" cx="555.4" cy="203.1" r="2.8" fill="#bc4c00" fill-opacity=".55"><title>iboki (2020)</title></circle>
-<circle class="n" style="animation-delay:1.47s" cx="397.8" cy="459.0" r="2.7" fill="#8250df" fill-opacity=".55"><title>epsilon (2020)</title></circle>
-<circle class="n" style="animation-delay:1.76s" cx="471.5" cy="333.0" r="2.9" fill="#bc4c00" fill-opacity=".55"><title>persistentSocialMedia (2020)</title></circle>
-<g class="n" style="animation-delay:2.05s"><circle cx="519.0" cy="375.6" r="9.7" fill="none" stroke="#0969da" stroke-opacity=".55" stroke-width="1.3"/><circle cx="519.0" cy="375.6" r="6.2" fill="#0969da"/><title>hextec (2020)</title></g>
-<circle class="n" style="animation-delay:2.34s" cx="890.0" cy="437.2" r="2.4" fill="#818b98" fill-opacity=".55"><title>gopass (2021)</title></circle>
-<circle class="n" style="animation-delay:2.63s" cx="61.9" cy="428.9" r="2.7" fill="#1a7f37" fill-opacity=".55"><title>sb2-nixos-config (2023)</title></circle>
-<circle class="n" style="animation-delay:2.92s" cx="515.5" cy="519.8" r="2.4" fill="#0969da" fill-opacity=".55"><title>senior-internship-restapi (2024)</title></circle>
-<circle class="n" style="animation-delay:3.21s" cx="536.8" cy="418.5" r="2.7" fill="#0969da" fill-opacity=".55"><title>senior-internship-frontend (2024)</title></circle>
-<circle class="n" style="animation-delay:3.50s" cx="60.0" cy="385.3" r="2.9" fill="#1a7f37" fill-opacity=".55"><title>nixos-surface-config (2024)</title></circle>
-<circle class="n" style="animation-delay:3.79s" cx="590.0" cy="256.8" r="3.1" fill="#bc4c00" fill-opacity=".55"><title>rdesh-site (2025)</title></circle>
-<g class="n" style="animation-delay:4.08s"><circle cx="782.5" cy="251.2" r="9.6" fill="none" stroke="#9a6700" stroke-opacity=".55" stroke-width="1.3"/><circle cx="782.5" cy="251.2" r="6.1" fill="#9a6700"/><title>compose (2025)</title></g>
-<circle class="n" style="animation-delay:4.37s" cx="510.6" cy="304.9" r="3.1" fill="#bc4c00" fill-opacity=".55"><title>reflect (2025)</title></circle>
-<g class="n" style="animation-delay:4.66s"><circle cx="536.6" cy="550.0" r="11.2" fill="none" stroke="#0969da" stroke-opacity=".55" stroke-width="1.3"/><circle cx="536.6" cy="550.0" r="7.7" fill="#0969da"/><title>Glutaview (2025)</title></g>
-<circle class="n" style="animation-delay:4.95s" cx="745.0" cy="158.2" r="3.5" fill="#cf222e" fill-opacity=".55"><title>glutothyination-data-processing (2025)</title></circle>
-<circle class="n" style="animation-delay:5.25s" cx="820.0" cy="158.2" r="4.5" fill="#cf222e" fill-opacity=".55"><title>find-orthologs (2025)</title></circle>
-<g class="n" style="animation-delay:5.54s"><circle cx="154.1" cy="391.5" r="9.7" fill="none" stroke="#1a7f37" stroke-opacity=".55" stroke-width="1.3"/><circle cx="154.1" cy="391.5" r="6.2" fill="#1a7f37"/><title>CytoFlow (2025)</title></g>
-<circle class="n" style="animation-delay:5.83s" cx="895.0" cy="158.2" r="3.2" fill="#cf222e" fill-opacity=".55"><title>gemini-wikipedia-network (2025)</title></circle>
-<circle class="p" style="animation-delay:10.0s" cx="557.2" cy="466.7" r="7.4" fill="none" stroke="#0969da" stroke-width="1.2"/>
-<g class="n" style="animation-delay:6.12s"><circle cx="557.2" cy="466.7" r="10.9" fill="none" stroke="#0969da" stroke-opacity=".55" stroke-width="1.3"/><circle cx="557.2" cy="466.7" r="7.4" fill="#0969da"/><title>SchemaLoom (2025)</title></g>
-<g class="n" style="animation-delay:6.41s"><circle cx="506.2" cy="174.5" r="12.2" fill="none" stroke="#bc4c00" stroke-opacity=".55" stroke-width="1.3"/><circle cx="506.2" cy="174.5" r="8.7" fill="#bc4c00"/><title>BruinBites (2025)</title></g>
-<g class="n" style="animation-delay:6.70s"><circle cx="444.0" cy="521.7" r="12.1" fill="none" stroke="#8250df" stroke-opacity=".55" stroke-width="1.3"/><circle cx="444.0" cy="521.7" r="8.6" fill="#8250df"/><title>ez-db-api (VetsEZ) (2025)</title></g>
-<circle class="n" style="animation-delay:6.99s" cx="820.0" cy="530.2" r="2.7" fill="#818b98" fill-opacity=".55"><title>todoist-vimwiki (2025)</title></circle>
-<g class="n" style="animation-delay:7.28s"><circle cx="390.4" cy="516.7" r="9.5" fill="none" stroke="#8250df" stroke-opacity=".55" stroke-width="1.3"/><circle cx="390.4" cy="516.7" r="6.0" fill="#8250df"/><title>vitalsync (2026)</title></g>
-<circle class="n" style="animation-delay:7.57s" cx="530.1" cy="489.9" r="3.9" fill="#0969da" fill-opacity=".55"><title>portfolio (2026)</title></circle>
-<circle class="p" style="animation-delay:10.0s" cx="378.2" cy="420.5" r="7.4" fill="none" stroke="#8250df" stroke-width="1.2"/>
-<g class="n" style="animation-delay:7.86s"><circle cx="378.2" cy="420.5" r="10.9" fill="none" stroke="#8250df" stroke-opacity=".55" stroke-width="1.3"/><circle cx="378.2" cy="420.5" r="7.4" fill="#8250df"/><title>ProteinLens (2026)</title></g>
-<g class="n" style="animation-delay:8.15s"><circle cx="857.5" cy="251.2" r="9.9" fill="none" stroke="#9a6700" stroke-opacity=".55" stroke-width="1.3"/><circle cx="857.5" cy="251.2" r="6.4" fill="#9a6700"/><title>chip8monad (2026)</title></g>
-<circle class="p" style="animation-delay:10.0s" cx="139.9" cy="148.5" r="8.1" fill="none" stroke="#1a7f37" stroke-width="1.2"/>
-<g class="n" style="animation-delay:8.44s"><circle cx="139.9" cy="148.5" r="11.6" fill="none" stroke="#1a7f37" stroke-opacity=".55" stroke-width="1.3"/><circle cx="139.9" cy="148.5" r="8.1" fill="#1a7f37"/><title>spectrolith (2026)</title></g>
-<circle class="p" style="animation-delay:10.0s" cx="499.9" cy="516.0" r="4.0" fill="none" stroke="#0969da" stroke-width="1.2"/>
-<circle class="n" style="animation-delay:8.73s" cx="499.9" cy="516.0" r="4.0" fill="#0969da" fill-opacity=".55"><title>rohand2290.github.io (2026)</title></circle>
-<circle class="p" style="animation-delay:10.0s" cx="458.3" cy="457.0" r="8.3" fill="none" stroke="#8250df" stroke-width="1.2"/>
-<g class="n" style="animation-delay:9.02s"><circle cx="458.3" cy="457.0" r="11.8" fill="none" stroke="#8250df" stroke-opacity=".55" stroke-width="1.3"/><circle cx="458.3" cy="457.0" r="8.3" fill="#8250df"/><title>citewise (2026)</title></g>
+<circle class="n" style="animation-delay:0.90s" cx="177.1" cy="385.3" r="2.3" fill="#bc4c00" fill-opacity=".55"><title>ppkgbeta (2020)</title></circle>
+<circle class="n" style="animation-delay:1.20s" cx="547.4" cy="154.6" r="2.8" fill="#1a7f37" fill-opacity=".55"><title>iboki (2020)</title></circle>
+<circle class="n" style="animation-delay:1.50s" cx="394.4" cy="389.7" r="2.7" fill="#0969da" fill-opacity=".55"><title>epsilon (2020)</title></circle>
+<circle class="n" style="animation-delay:1.80s" cx="464.5" cy="274.0" r="2.9" fill="#1a7f37" fill-opacity=".55"><title>persistentSocialMedia (2020)</title></circle>
+<g class="n" style="animation-delay:2.10s"><circle cx="519.5" cy="305.6" r="9.7" fill="none" stroke="#8250df" stroke-opacity=".55" stroke-width="1.3"/><circle cx="519.5" cy="305.6" r="6.2" fill="#8250df"/><title>hextec (2020)</title></g>
+<circle class="n" style="animation-delay:2.40s" cx="890.0" cy="437.2" r="2.4" fill="#818b98" fill-opacity=".55"><title>gopass (2021)</title></circle>
+<circle class="n" style="animation-delay:2.70s" cx="60.0" cy="202.3" r="2.7" fill="#bc4c00" fill-opacity=".55"><title>sb2-nixos-config (2023)</title></circle>
+<circle class="n" style="animation-delay:3.00s" cx="542.1" cy="399.9" r="2.4" fill="#8250df" fill-opacity=".55"><title>senior-internship-restapi (2024)</title></circle>
+<circle class="n" style="animation-delay:3.30s" cx="545.4" cy="335.2" r="2.7" fill="#8250df" fill-opacity=".55"><title>senior-internship-frontend (2024)</title></circle>
+<circle class="n" style="animation-delay:3.60s" cx="77.6" cy="176.8" r="2.9" fill="#bc4c00" fill-opacity=".55"><title>nixos-surface-config (2024)</title></circle>
+<circle class="n" style="animation-delay:3.90s" cx="590.0" cy="191.8" r="3.1" fill="#1a7f37" fill-opacity=".55"><title>rdesh-site (2025)</title></circle>
+<g class="n" style="animation-delay:4.20s"><circle cx="782.5" cy="251.2" r="9.6" fill="none" stroke="#9a6700" stroke-opacity=".55" stroke-width="1.3"/><circle cx="782.5" cy="251.2" r="6.1" fill="#9a6700"/><title>compose (2025)</title></g>
+<circle class="n" style="animation-delay:4.50s" cx="506.8" cy="248.1" r="3.1" fill="#1a7f37" fill-opacity=".55"><title>reflect (2025)</title></circle>
+<g class="n" style="animation-delay:4.80s"><circle cx="550.8" cy="446.6" r="11.2" fill="none" stroke="#8250df" stroke-opacity=".55" stroke-width="1.3"/><circle cx="550.8" cy="446.6" r="7.7" fill="#8250df"/><title>Glutaview (2025)</title></g>
+<circle class="n" style="animation-delay:5.10s" cx="745.0" cy="158.2" r="3.5" fill="#cf222e" fill-opacity=".55"><title>glutothyination-data-processing (2025)</title></circle>
+<circle class="n" style="animation-delay:5.40s" cx="820.0" cy="158.2" r="4.5" fill="#cf222e" fill-opacity=".55"><title>find-orthologs (2025)</title></circle>
+<g class="n" style="animation-delay:5.70s"><circle cx="139.5" cy="303.8" r="9.7" fill="none" stroke="#bc4c00" stroke-opacity=".55" stroke-width="1.3"/><circle cx="139.5" cy="303.8" r="6.2" fill="#bc4c00"/><title>CytoFlow (2025)</title></g>
+<circle class="n" style="animation-delay:6.00s" cx="895.0" cy="158.2" r="3.2" fill="#cf222e" fill-opacity=".55"><title>gemini-wikipedia-network (2025)</title></circle>
+<circle class="p" style="animation-delay:10.0s" cx="570.7" cy="372.8" r="7.4" fill="none" stroke="#8250df" stroke-width="1.2"/>
+<g class="n" style="animation-delay:6.30s"><circle cx="570.7" cy="372.8" r="10.9" fill="none" stroke="#8250df" stroke-opacity=".55" stroke-width="1.3"/><circle cx="570.7" cy="372.8" r="7.4" fill="#8250df"/><title>SchemaLoom (2025)</title></g>
+<g class="n" style="animation-delay:6.60s"><circle cx="490.6" cy="141.4" r="12.0" fill="none" stroke="#1a7f37" stroke-opacity=".55" stroke-width="1.3"/><circle cx="490.6" cy="141.4" r="8.5" fill="#1a7f37"/><title>BruinBites (2025)</title></g>
+<circle class="n" style="animation-delay:6.90s" cx="820.0" cy="530.2" r="2.7" fill="#818b98" fill-opacity=".55"><title>todoist-vimwiki (2025)</title></circle>
+<g class="n" style="animation-delay:7.20s"><circle cx="393.2" cy="437.2" r="9.5" fill="none" stroke="#0969da" stroke-opacity=".55" stroke-width="1.3"/><circle cx="393.2" cy="437.2" r="6.0" fill="#0969da"/><title>vitalsync (2026)</title></g>
+<circle class="n" style="animation-delay:7.50s" cx="506.9" cy="417.1" r="3.9" fill="#8250df" fill-opacity=".55"><title>portfolio (2026)</title></circle>
+<circle class="p" style="animation-delay:10.0s" cx="371.6" cy="364.8" r="7.4" fill="none" stroke="#0969da" stroke-width="1.2"/>
+<g class="n" style="animation-delay:7.80s"><circle cx="371.6" cy="364.8" r="10.9" fill="none" stroke="#0969da" stroke-opacity=".55" stroke-width="1.3"/><circle cx="371.6" cy="364.8" r="7.4" fill="#0969da"/><title>ProteinLens (2026)</title></g>
+<g class="n" style="animation-delay:8.10s"><circle cx="857.5" cy="251.2" r="9.9" fill="none" stroke="#9a6700" stroke-opacity=".55" stroke-width="1.3"/><circle cx="857.5" cy="251.2" r="6.4" fill="#9a6700"/><title>chip8monad (2026)</title></g>
+<circle class="p" style="animation-delay:10.0s" cx="86.9" cy="519.7" r="8.1" fill="none" stroke="#bc4c00" stroke-width="1.2"/>
+<g class="n" style="animation-delay:8.40s"><circle cx="86.9" cy="519.7" r="11.6" fill="none" stroke="#bc4c00" stroke-opacity=".55" stroke-width="1.3"/><circle cx="86.9" cy="519.7" r="8.1" fill="#bc4c00"/><title>spectrolith (2026)</title></g>
+<circle class="p" style="animation-delay:10.0s" cx="523.8" cy="426.7" r="4.0" fill="none" stroke="#8250df" stroke-width="1.2"/>
+<circle class="n" style="animation-delay:8.70s" cx="523.8" cy="426.7" r="4.0" fill="#8250df" fill-opacity=".55"><title>rohand2290.github.io (2026)</title></circle>
+<circle class="p" style="animation-delay:10.0s" cx="458.7" cy="404.6" r="8.3" fill="none" stroke="#0969da" stroke-width="1.2"/>
+<g class="n" style="animation-delay:9.00s"><circle cx="458.7" cy="404.6" r="11.8" fill="none" stroke="#0969da" stroke-opacity=".55" stroke-width="1.3"/><circle cx="458.7" cy="404.6" r="8.3" fill="#0969da"/><title>citewise (2026)</title></g>
 <circle class="p" style="animation-delay:10.0s" cx="782.5" cy="344.2" r="6.3" fill="none" stroke="#1b7c83" stroke-width="1.2"/>
-<g class="n" style="animation-delay:9.31s"><circle cx="782.5" cy="344.2" r="9.8" fill="none" stroke="#1b7c83" stroke-opacity=".55" stroke-width="1.3"/><circle cx="782.5" cy="344.2" r="6.3" fill="#1b7c83"/><title>demograph (2026)</title></g>
+<g class="n" style="animation-delay:9.30s"><circle cx="782.5" cy="344.2" r="9.8" fill="none" stroke="#1b7c83" stroke-opacity=".55" stroke-width="1.3"/><circle cx="782.5" cy="344.2" r="6.3" fill="#1b7c83"/><title>demograph (2026)</title></g>
 <circle class="p" style="animation-delay:10.0s" cx="857.5" cy="344.2" r="8.5" fill="none" stroke="#1b7c83" stroke-width="1.2"/>
 <g class="n" style="animation-delay:9.60s"><circle cx="857.5" cy="344.2" r="12.0" fill="none" stroke="#1b7c83" stroke-opacity=".55" stroke-width="1.3"/><circle cx="857.5" cy="344.2" r="8.5" fill="#1b7c83"/><title>Quire (2026)</title></g>
 <rect class="n" style="animation-delay:0.60s" x="744.3" y="391.5" width="11.4" height="11.4" rx="3" fill="#818b98" fill-opacity=".18" stroke="#818b98" stroke-width="1.6"><title>C</title></rect>
-<rect class="n" style="animation-delay:1.18s" x="579.0" y="145.1" width="10.5" height="10.5" rx="3" fill="#bc4c00" fill-opacity=".18" stroke="#bc4c00" stroke-width="1.6"><title>CSS</title></rect>
-<rect class="n" style="animation-delay:5.54s" x="118.2" y="440.4" width="10.1" height="10.1" rx="3" fill="#1a7f37" fill-opacity=".18" stroke="#1a7f37" stroke-width="1.6"><title>Dockerfile</title></rect>
-<rect class="n" style="animation-delay:2.34s" x="884.9" y="392.1" width="10.2" height="10.2" rx="3" fill="#818b98" fill-opacity=".18" stroke="#818b98" stroke-width="1.6"><title>Go</title></rect>
-<rect class="n" style="animation-delay:1.18s" x="559.9" y="285.9" width="11.6" height="11.6" rx="3" fill="#bc4c00" fill-opacity=".18" stroke="#bc4c00" stroke-width="1.6"><title>HTML</title></rect>
-<rect class="n" style="animation-delay:4.08s" x="814.5" y="205.8" width="11.0" height="11.0" rx="3" fill="#9a6700" fill-opacity=".18" stroke="#9a6700" stroke-width="1.6"><title>Haskell</title></rect>
-<rect class="n" style="animation-delay:1.47s" x="411.2" y="447.3" width="15.5" height="15.5" rx="3" fill="#8250df" fill-opacity=".18" stroke="#8250df" stroke-width="1.6"><title>Java</title></rect>
-<rect class="n" style="animation-delay:1.18s" x="499.9" y="246.9" width="15.5" height="15.5" rx="3" fill="#bc4c00" fill-opacity=".18" stroke="#bc4c00" stroke-width="1.6"><title>JavaScript</title></rect>
-<rect class="n" style="animation-delay:4.95s" x="810.6" y="108.8" width="18.9" height="18.9" rx="3" fill="#cf222e" fill-opacity=".18" stroke="#cf222e" stroke-width="1.6"><title>Jupyter Notebook</title></rect>
-<rect class="n" style="animation-delay:6.99s" x="814.7" y="485.0" width="10.6" height="10.6" rx="3" fill="#818b98" fill-opacity=".18" stroke="#818b98" stroke-width="1.6"><title>Lua</title></rect>
-<rect class="n" style="animation-delay:2.63s" x="76.2" y="397.3" width="11.5" height="11.5" rx="3" fill="#1a7f37" fill-opacity=".18" stroke="#1a7f37" stroke-width="1.6"><title>Nix</title></rect>
-<rect class="n" style="animation-delay:0.89s" x="211.9" y="363.7" width="11.5" height="11.5" rx="3" fill="#1a7f37" fill-opacity=".18" stroke="#1a7f37" stroke-width="1.6"><title>Python</title></rect>
-<rect class="n" style="animation-delay:9.31s" x="812.5" y="296.8" width="15.0" height="15.0" rx="3" fill="#1b7c83" fill-opacity=".18" stroke="#1b7c83" stroke-width="1.6"><title>Rust</title></rect>
-<rect class="n" style="animation-delay:0.89s" x="175.4" y="466.4" width="10.0" height="10.0" rx="3" fill="#1a7f37" fill-opacity=".18" stroke="#1a7f37" stroke-width="1.6"><title>Shell</title></rect>
-<rect class="n" style="animation-delay:2.05s" x="501.6" y="460.2" width="16.0" height="16.0" rx="3" fill="#0969da" fill-opacity=".18" stroke="#0969da" stroke-width="1.6"><title>TypeScript</title></rect>
-<rect class="n" style="animation-delay:8.44s" x="119.6" y="98.0" width="14.0" height="14.0" rx="3" fill="#1a7f37" fill-opacity=".18" stroke="#1a7f37" stroke-width="1.6"><title>Zig</title></rect>
-<text class="l" style="animation-delay:2.20s" x="531.7" y="380.4" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">hextec</text>
-<text class="l" style="animation-delay:4.23s" x="769.9" y="256.1" text-anchor="end" font-size="12.5" font-weight="700" fill="#1f2328">compose</text>
-<text class="l" style="animation-delay:4.81s" x="550.8" y="554.8" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">Glutaview</text>
-<text class="l" style="animation-delay:5.69s" x="166.7" y="396.4" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">CytoFlow</text>
-<text class="l" style="animation-delay:6.27s" x="571.0" y="471.5" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">SchemaLoom</text>
-<text class="l" style="animation-delay:6.56s" x="491.0" y="179.3" text-anchor="end" font-size="12.5" font-weight="700" fill="#1f2328">BruinBites</text>
-<text class="l" style="animation-delay:6.85s" x="444.0" y="504.6" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2328">ez-db-api (VetsEZ)</text>
-<text class="l" style="animation-delay:7.43s" x="377.8" y="521.5" text-anchor="end" font-size="12.5" font-weight="700" fill="#1f2328">vitalsync</text>
-<text class="l" style="animation-delay:8.01s" x="392.1" y="425.3" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">ProteinLens</text>
-<text class="l" style="animation-delay:8.30s" x="870.4" y="256.1" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">chip8monad</text>
-<text class="l" style="animation-delay:8.59s" x="125.3" y="153.3" text-anchor="end" font-size="12.5" font-weight="700" fill="#1f2328">spectrolith</text>
-<text class="l" style="animation-delay:9.17s" x="470.1" y="445.1" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">citewise</text>
-<text class="l" style="animation-delay:9.46s" x="769.7" y="349.1" text-anchor="end" font-size="12.5" font-weight="700" fill="#1f2328">demograph</text>
+<rect class="n" style="animation-delay:1.20s" x="570.1" y="99.8" width="10.5" height="10.5" rx="3" fill="#1a7f37" fill-opacity=".18" stroke="#1a7f37" stroke-width="1.6"><title>CSS</title></rect>
+<rect class="n" style="animation-delay:5.70s" x="89.1" y="294.0" width="10.1" height="10.1" rx="3" fill="#bc4c00" fill-opacity=".18" stroke="#bc4c00" stroke-width="1.6"><title>Dockerfile</title></rect>
+<rect class="n" style="animation-delay:2.40s" x="884.9" y="392.1" width="10.2" height="10.2" rx="3" fill="#818b98" fill-opacity=".18" stroke="#818b98" stroke-width="1.6"><title>Go</title></rect>
+<rect class="n" style="animation-delay:1.20s" x="560.1" y="219.5" width="11.6" height="11.6" rx="3" fill="#1a7f37" fill-opacity=".18" stroke="#1a7f37" stroke-width="1.6"><title>HTML</title></rect>
+<rect class="n" style="animation-delay:4.20s" x="814.5" y="205.8" width="11.0" height="11.0" rx="3" fill="#9a6700" fill-opacity=".18" stroke="#9a6700" stroke-width="1.6"><title>Haskell</title></rect>
+<rect class="n" style="animation-delay:1.50s" x="407.0" y="370.2" width="14.2" height="14.2" rx="3" fill="#0969da" fill-opacity=".18" stroke="#0969da" stroke-width="1.6"><title>Java</title></rect>
+<rect class="n" style="animation-delay:1.20s" x="491.3" y="199.0" width="15.1" height="15.1" rx="3" fill="#1a7f37" fill-opacity=".18" stroke="#1a7f37" stroke-width="1.6"><title>JavaScript</title></rect>
+<rect class="n" style="animation-delay:5.10s" x="810.6" y="108.8" width="18.9" height="18.9" rx="3" fill="#cf222e" fill-opacity=".18" stroke="#cf222e" stroke-width="1.6"><title>Jupyter Notebook</title></rect>
+<rect class="n" style="animation-delay:6.90s" x="814.7" y="485.0" width="10.6" height="10.6" rx="3" fill="#818b98" fill-opacity=".18" stroke="#818b98" stroke-width="1.6"><title>Lua</title></rect>
+<rect class="n" style="animation-delay:2.70s" x="79.3" y="209.3" width="11.5" height="11.5" rx="3" fill="#bc4c00" fill-opacity=".18" stroke="#bc4c00" stroke-width="1.6"><title>Nix</title></rect>
+<rect class="n" style="animation-delay:0.90s" x="191.8" y="356.8" width="11.5" height="11.5" rx="3" fill="#bc4c00" fill-opacity=".18" stroke="#bc4c00" stroke-width="1.6"><title>Python</title></rect>
+<rect class="n" style="animation-delay:9.30s" x="812.5" y="296.8" width="15.0" height="15.0" rx="3" fill="#1b7c83" fill-opacity=".18" stroke="#1b7c83" stroke-width="1.6"><title>Rust</title></rect>
+<rect class="n" style="animation-delay:0.90s" x="132.2" y="387.6" width="10.0" height="10.0" rx="3" fill="#bc4c00" fill-opacity=".18" stroke="#bc4c00" stroke-width="1.6"><title>Shell</title></rect>
+<rect class="n" style="animation-delay:2.10s" x="511.8" y="373.6" width="15.7" height="15.7" rx="3" fill="#8250df" fill-opacity=".18" stroke="#8250df" stroke-width="1.6"><title>TypeScript</title></rect>
+<rect class="n" style="animation-delay:8.40s" x="60.0" y="543.0" width="14.0" height="14.0" rx="3" fill="#bc4c00" fill-opacity=".18" stroke="#bc4c00" stroke-width="1.6"><title>Zig</title></rect>
+<text class="l" style="animation-delay:2.25s" x="532.2" y="310.4" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">hextec</text>
+<text class="l" style="animation-delay:4.35s" x="769.9" y="256.1" text-anchor="end" font-size="12.5" font-weight="700" fill="#1f2328">compose</text>
+<text class="l" style="animation-delay:4.95s" x="565.0" y="451.4" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">Glutaview</text>
+<text class="l" style="animation-delay:5.85s" x="152.2" y="308.6" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">CytoFlow</text>
+<text class="l" style="animation-delay:6.45s" x="584.6" y="377.7" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">SchemaLoom</text>
+<text class="l" style="animation-delay:6.75s" x="505.5" y="146.2" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">BruinBites</text>
+<text class="l" style="animation-delay:7.35s" x="405.7" y="442.1" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">vitalsync</text>
+<text class="l" style="animation-delay:7.95s" x="357.7" y="369.6" text-anchor="end" font-size="12.5" font-weight="700" fill="#1f2328">ProteinLens</text>
+<text class="l" style="animation-delay:8.25s" x="870.4" y="256.1" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">chip8monad</text>
+<text class="l" style="animation-delay:8.55s" x="101.4" y="524.5" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">spectrolith</text>
+<text class="l" style="animation-delay:9.15s" x="473.5" y="409.4" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">citewise</text>
+<text class="l" style="animation-delay:9.45s" x="769.7" y="349.1" text-anchor="end" font-size="12.5" font-weight="700" fill="#1f2328">demograph</text>
 <text class="l" style="animation-delay:9.75s" x="872.5" y="349.1" text-anchor="start" font-size="12.5" font-weight="700" fill="#1f2328">Quire</text>
 <text class="l" style="animation-delay:0.75s" x="758.7" y="401.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">C</text>
-<text class="l" style="animation-delay:1.33s" x="592.5" y="154.4" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">CSS</text>
-<text class="l" style="animation-delay:5.69s" x="131.3" y="449.5" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Dockerfile</text>
-<text class="l" style="animation-delay:2.49s" x="898.1" y="401.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Go</text>
-<text class="l" style="animation-delay:1.33s" x="574.6" y="295.8" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">HTML</text>
-<text class="l" style="animation-delay:4.23s" x="828.5" y="215.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Haskell</text>
-<text class="l" style="animation-delay:1.62s" x="410.4" y="446.4" text-anchor="end" font-size="10.5" font-weight="700" fill="#59636e">Java</text>
-<text class="l" style="animation-delay:1.33s" x="518.4" y="258.7" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">JavaScript</text>
-<text class="l" style="animation-delay:5.10s" x="832.4" y="122.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Jupyter Notebook</text>
-<text class="l" style="animation-delay:7.14s" x="828.3" y="494.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Lua</text>
-<text class="l" style="animation-delay:2.78s" x="90.6" y="407.1" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Nix</text>
-<text class="l" style="animation-delay:1.04s" x="226.4" y="373.5" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Python</text>
-<text class="l" style="animation-delay:9.46s" x="830.5" y="308.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Rust</text>
-<text class="l" style="animation-delay:1.04s" x="188.4" y="475.4" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Shell</text>
-<text class="l" style="animation-delay:2.20s" x="500.8" y="484.9" text-anchor="end" font-size="10.5" font-weight="700" fill="#59636e">TypeScript</text>
-<text class="l" style="animation-delay:8.59s" x="136.6" y="109.0" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Zig</text>
+<text class="l" style="animation-delay:1.35s" x="583.6" y="109.0" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">CSS</text>
+<text class="l" style="animation-delay:5.85s" x="86.1" y="303.0" text-anchor="end" font-size="10.5" font-weight="700" fill="#59636e">Dockerfile</text>
+<text class="l" style="animation-delay:2.55s" x="898.1" y="401.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Go</text>
+<text class="l" style="animation-delay:1.35s" x="574.7" y="229.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">HTML</text>
+<text class="l" style="animation-delay:4.35s" x="828.5" y="215.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Haskell</text>
+<text class="l" style="animation-delay:1.65s" x="424.2" y="381.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Java</text>
+<text class="l" style="animation-delay:1.35s" x="509.3" y="210.6" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">JavaScript</text>
+<text class="l" style="animation-delay:5.25s" x="832.4" y="122.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Jupyter Notebook</text>
+<text class="l" style="animation-delay:7.05s" x="828.3" y="494.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Lua</text>
+<text class="l" style="animation-delay:2.85s" x="93.8" y="219.1" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Nix</text>
+<text class="l" style="animation-delay:1.05s" x="206.3" y="366.6" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Python</text>
+<text class="l" style="animation-delay:9.45s" x="830.5" y="308.3" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Rust</text>
+<text class="l" style="animation-delay:1.05s" x="129.2" y="396.7" text-anchor="end" font-size="10.5" font-weight="700" fill="#59636e">Shell</text>
+<text class="l" style="animation-delay:2.25s" x="519.7" y="368.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#59636e">TypeScript</text>
+<text class="l" style="animation-delay:8.55s" x="77.0" y="554.0" text-anchor="start" font-size="10.5" font-weight="700" fill="#59636e">Zig</text>
 <line x1="40" x2="960" y1="584" y2="584" stroke="#d1d9e0"/>
-<circle cx="45" cy="604" r="5" fill="#0969da"/>
+<circle cx="45" cy="604" r="5" fill="#8250df"/>
 <text x="55" y="608" font-size="11" fill="#1f2328">TypeScript · HTML (7)</text>
 <circle cx="220.6" cy="604" r="5" fill="#1a7f37"/>
-<text x="230.6" y="608" font-size="11" fill="#1f2328">Zig · Nix (5)</text>
-<circle cx="343.4" cy="604" r="5" fill="#bc4c00"/>
-<text x="353.4" y="608" font-size="11" fill="#1f2328">JavaScript · HTML (5)</text>
-<circle cx="519.0" cy="604" r="5" fill="#8250df"/>
-<text x="529.0" y="608" font-size="11" fill="#1f2328">Java · TypeScript (5)</text>
+<text x="230.6" y="608" font-size="11" fill="#1f2328">JavaScript · HTML (5)</text>
+<circle cx="396.2" cy="604" r="5" fill="#bc4c00"/>
+<text x="406.2" y="608" font-size="11" fill="#1f2328">Zig · Nix (5)</text>
+<circle cx="519.0" cy="604" r="5" fill="#0969da"/>
+<text x="529.0" y="608" font-size="11" fill="#1f2328">Java · TypeScript (4)</text>
 <circle cx="694.6" cy="604" r="5" fill="#cf222e"/>
 <text x="704.6" y="608" font-size="11" fill="#1f2328">Jupyter Notebook (3)</text>
 <circle cx="863.6" cy="604" r="5" fill="#9a6700"/>
@@ -180,6 +176,6 @@
 <text x="55" y="628" font-size="11" fill="#1f2328">Rust (2)</text>
 <circle cx="134.8" cy="624" r="5" fill="#818b98"/>
 <text x="144.8" y="628" font-size="11" fill="#1f2328">one-offs (3)</text>
-<text x="40" y="656" font-size="10.5" fill="#59636e">14 featured of 32 repos · 16 languages · square = language · pulse = pushed in the last 60 days · edge weight = share of bytes</text>
-<text x="40" y="674" font-size="10.5" fill="#59636e">largest component: k-means++ on regularized Laplacian eigenvectors, k = 4 by eigengap (Δλ = 0.044) · rebuilt by GitHub Actions</text>
+<text x="40" y="656" font-size="10.5" fill="#59636e">13 featured of 31 repos · 16 languages · square = language · pulse = pushed in the last 60 days · edge weight = share of bytes</text>
+<text x="40" y="674" font-size="10.5" fill="#59636e">largest component: k-means++ on regularized Laplacian eigenvectors, k = 4 by eigengap (Δλ = 0.040) · rebuilt by GitHub Actions</text>
 </svg>
