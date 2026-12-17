@@ -15,6 +15,7 @@ I tend to think about software as the composition of individual parts, each spec
 
 | Project | What it is | Tech |
 | --- | --- | --- |
+| [Quire](https://github.com/rohand2290/quire) | Fast, keyboard-driven PDF reader for macOS with vim keys, reference previews, split view and highlights. | Rust, wgpu, Metal, PDFKit, AppKit, SQLite |
 | [ProteinLens](https://github.com/rohand2290) | Spectral graph analysis on protein-protein interaction networks, using laplacian construction and eigenvector embedding over STRING DB, validated against known clusters. | Spring Boot, Kafka, Neo4j, Docker, AWS, Kubernetes |
 | [SchemaLoom](https://github.com/schemaloom) | Schema-first LLM extraction pipelines that turn unstructured text into validated JSON DAGs via Gemini/LangChain. | TypeScript, Zod, Docker, Hono, LangChain, Gemini |
 | [BruinBites](https://github.com/Bruin-Bites) | Campus app for finding food deals and generating cheap recipes on the fly with RAG. | JavaScript, Gemini, LangChain, Axios |
