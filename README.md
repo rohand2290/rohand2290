@@ -83,6 +83,15 @@ I started college as a premed student with my eyes set on psychiatry or somethin
   </tr>
 </table>
 
+## Code graph
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/code-graph-dark.svg">
+  <img src="assets/code-graph-light.svg" alt="Animated graph of every public repository since 2019, linked to the languages it is written in and grouped by spectral clustering">
+</picture>
+
+Every public repo I've made since 2019, linked to the languages it's written in. The groups come from spectral clustering on the graph's Laplacian, the same math behind ProteinLens. A [GitHub Action](.github/workflows/code-graph.yml) rebuilds it every week with [`scripts/codegraph.py`](scripts/codegraph.py), so new projects show up on their own.
+
 ## Outside of code
 
 Reading about history & geopolitics &nbsp;·&nbsp; Writing articles &nbsp;·&nbsp; Lifting &nbsp;·&nbsp; Volunteering at local shelters & nonprofits &nbsp;·&nbsp; Hiking
