@@ -10,8 +10,6 @@
 
 <br/>
 
-## Code graph
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/code-graph-dark.svg">
   <img src="assets/code-graph-light.svg" alt="Animated graph of every public repository since 2019, linked to the languages it is written in and grouped by spectral clustering">
