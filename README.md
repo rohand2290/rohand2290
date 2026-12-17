@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Hey, I'm Rohan</h1>
+<h1>Rohan Deshpande</h1>
 
 <p><em>Math & CS @ UCLA · building distributed systems for healthcare & lab automation</em></p>
 
