@@ -15,7 +15,7 @@
   <img src="assets/code-graph-light.svg" alt="Animated graph of every public repository since 2019, linked to the languages it is written in and grouped by spectral clustering">
 </picture>
 
-Every public repo I've made since 2019, linked to the languages it's written in. The groups come from spectral clustering on the graph's Laplacian, the same math behind ProteinLens. A [GitHub Action](.github/workflows/code-graph.yml) rebuilds it every week with [`scripts/codegraph.py`](scripts/codegraph.py), so new projects show up on their own.
+<sub>Every public repo since 2019, grouped by spectral clustering and rebuilt weekly by a <a href=".github/workflows/code-graph.yml">GitHub Action</a>.</sub>
 
 ## About
 
