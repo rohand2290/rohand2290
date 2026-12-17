@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - scripts/codegraph.py
+      - scripts/codegraph.json
       - .github/workflows/code-graph.yml
 
 permissions:

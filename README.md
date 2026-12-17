@@ -12,10 +12,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/code-graph-dark.svg">
-  <img src="assets/code-graph-light.svg" alt="Animated graph of every public repository since 2019, linked to the languages it is written in and grouped by spectral clustering">
+  <img src="assets/code-graph-light.svg" alt="Animated graph of my projects since 2019, linked to the languages they are written in and grouped by spectral clustering. Featured: Quire, ProteinLens, spectrolith, SchemaLoom, BruinBites, CytoFlow, Glutaview and more">
 </picture>
 
-<sub>Every public repo since 2019, grouped by spectral clustering and rebuilt weekly by a <a href=".github/workflows/code-graph.yml">GitHub Action</a>.</sub>
+<sub>My projects since 2019, grouped by spectral clustering and rebuilt weekly by a <a href=".github/workflows/code-graph.yml">GitHub Action</a>.</sub>
 
 ## About
 

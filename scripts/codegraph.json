@@ -1,0 +1,30 @@
+{
+  "_comment": "Controls what the code graph shows. 'featured' repos get large labeled nodes (key = repo or merged name, value = label). 'merge' combines several repos into one node. 'extra' pulls in repos you don't own. 'hide' drops repos entirely; everything else appears as a small unlabeled dot.",
+  "featured": {
+    "quire": "Quire",
+    "proteinlens": "ProteinLens",
+    "spectrolith": "spectrolith",
+    "SchemaLoom": "SchemaLoom",
+    "BruinBites": "BruinBites",
+    "cytoscape-data-pipeline": "CytoFlow",
+    "glutothyination-db": "Glutaview",
+    "1VetsEZ/ez-db-api": "ez-db-api (VetsEZ)",
+    "citewise": "citewise",
+    "vitalsync": "vitalsync",
+    "demograph": "demograph",
+    "chip8monad": "chip8monad",
+    "compose": "compose",
+    "hextec": "hextec"
+  },
+  "merge": {
+    "SchemaLoom": ["schemaloom/core", "schemaloom/cli"],
+    "BruinBites": ["Bruin-Bites/backend", "Bruin-Bites/frontend"]
+  },
+  "extra": ["1VetsEZ/ez-db-api"],
+  "hide": [
+    "accountsystemreact", "bootstrapexample", "demo-social-network", "expressbase64",
+    "expressweather", "gov-app", "hackstoga-proj", "installtoolchain", "MavenWebScraper",
+    "nodejschattingapplication", "nodejsgenderapp", "nodejsnoteapp", "plaza",
+    "video-uploader-backend", "vimconfig", "weatherapp"
+  ]
+}

@@ -11,6 +11,9 @@ Only numpy and the standard library are used, so it runs on a stock Actions
 runner. The output depends only on the fetched data, so the workflow commits
 only when the repositories actually change.
 
+Which repos are featured, merged, pulled in from other owners or hidden is set
+in codegraph.json next to this script.
+
 usage: codegraph.py USER OUTDIR [--cache FILE]
 """
 
@@ -26,7 +29,7 @@ from html import escape
 import numpy as np
 
 API = "https://api.github.com"
-MIN_SHARE = 0.03          # drop languages under 3% of a repo's bytes
+MIN_SHARE = 0.05          # drop languages under 5% of a repo's bytes
 REG_TAU = 1.0             # regularization strength (Amini et al. 2013, Qin & Rohe 2013)
 K_RANGE = range(2, 6)     # candidate cluster counts for the eigengap heuristic
 SEED = 7
@@ -68,7 +71,13 @@ def gh(path):
         return json.load(r)
 
 
-def fetch(user):
+def repo_entry(full, r):
+    langs = gh(f"/repos/{full}/languages")
+    if langs:
+        return {"name": full, "created": r["created_at"], "pushed": r["pushed_at"], "langs": langs}
+
+
+def fetch(user, cfg):
     repos, page = [], 1
     while True:
         batch = gh(f"/users/{user}/repos?type=owner&per_page=100&page={page}")
@@ -80,10 +89,38 @@ def fetch(user):
     for r in repos:
         if r["fork"] or r["name"].lower() == user.lower():
             continue
-        langs = gh(f"/repos/{user}/{r['name']}/languages")
-        if langs:
-            out.append({"name": r["name"], "created": r["created_at"],
-                        "pushed": r["pushed_at"], "langs": langs})
+        e = repo_entry(r["full_name"], r)
+        if e:
+            e["name"] = r["name"]
+            out.append(e)
+    for full in cfg.get("extra", []) + [m for ms in cfg.get("merge", {}).values() for m in ms]:
+        e = repo_entry(full, gh(f"/repos/{full}"))
+        if e:
+            out.append(e)
+    return out
+
+
+def curate(repos, cfg):
+    """Apply codegraph.json: merge groups into one node, drop hidden repos, mark featured."""
+    hide = {h.lower() for h in cfg.get("hide", [])}
+    by_name = {r["name"]: r for r in repos}
+    merged_away = set()
+    out = []
+    for name, members in cfg.get("merge", {}).items():
+        parts = [by_name[m] for m in members if m in by_name]
+        if not parts:
+            continue
+        langs = {}
+        for p in parts:
+            for l, b in p["langs"].items():
+                langs[l] = langs.get(l, 0) + b
+        out.append({"name": name, "created": min(p["created"] for p in parts),
+                    "pushed": max(p["pushed"] for p in parts), "langs": langs})
+        merged_away.update(members)
+    out += [r for r in repos if r["name"] not in merged_away and r["name"].lower() not in hide]
+    featured = cfg.get("featured", {})
+    for r in out:
+        r["label"] = featured.get(r["name"])
     out.sort(key=lambda r: (r["created"], r["name"]))
     return out
 
@@ -173,9 +210,13 @@ def components(A):
     return sorted(comps, key=lambda c: (-len(c), c))
 
 
-def force_layout(A, init, rng, iters=700):
-    """Fruchterman-Reingold from a given start (here: the spectral embedding)."""
+def force_layout(A, init, rng, mass=None, iters=700):
+    """Fruchterman-Reingold from a given start (here: the spectral embedding).
+
+    mass scales how hard a node pushes others away, so featured nodes get room for labels.
+    """
     n = len(A)
+    m = np.ones(n) if mass is None else mass
     pos = (init - init.mean(0)) / (init.std(0) + 1e-9)
     pos = pos + rng.normal(scale=0.05, size=pos.shape)
     k = 3.2 / math.sqrt(n)
@@ -183,7 +224,7 @@ def force_layout(A, init, rng, iters=700):
     for it in range(iters):
         delta = pos[:, None] - pos[None]
         dist = np.sqrt((delta ** 2).sum(-1)) + 1e-6
-        rep = (k * k / dist ** 2)[:, :, None] * delta
+        rep = (k * k * m[:, None] * m[None, :] / dist ** 2)[:, :, None] * delta
         att = -(A * dist / k)[:, :, None] * delta
         disp = (rep + 1.5 * att).sum(1) - 0.04 * pos
         length = np.sqrt((disp ** 2).sum(1)) + 1e-9
@@ -223,7 +264,7 @@ def place_labels(P, R, texts, sizes, fixed):
         return sum(max(0, min(b[2], o[2]) - max(b[0], o[0])) * max(0, min(b[3], o[3]) - max(b[1], o[1]))
                    for o in others)
 
-    order = fixed + [i for i in range(len(P)) if i not in fixed and texts[i]]
+    order = fixed + [i for i in range(len(P)) if i not in fixed and texts[i]]  # fixed go first
     used = []
     x0, y0, x1, y1 = 0, PLOT[1] - 10, W, PLOT[3] + 10
     for i in order:
@@ -259,7 +300,8 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
     def col(lab):
         return pal[lab % len(pal)] if lab >= 0 else T["solo"]
     n_r = len(repos)
-    names = [r["name"] for r in repos] + langs
+    names = [r["label"] or r["name"] for r in repos] + langs
+    feat = {i for i, r in enumerate(repos) if r["label"]}
 
     # growth timeline: repo i appears at delay[i]; a language appears with its first repo
     delay = [0.6 + GROW_S * i / max(1, n_r - 1) for i in range(n_r)]
@@ -269,14 +311,14 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
             first.setdefault(l, delay[i])
     delay += [first[l] for l in langs]
 
-    # clusters named by their two heaviest languages
+    # clusters named by their two languages with the most code
     cnames = []
     for c in range(n_groups):
         weight = {}
         for i, r in enumerate(repos):
             if labels[i] == c:
                 for l, s in r["share"].items():
-                    weight[l] = weight.get(l, 0) + s
+                    weight[l] = weight.get(l, 0) + s * r["bytes"]
         top = sorted(weight, key=weight.get, reverse=True)[:2]
         cnames.append(" · ".join(top) if top else "—")
     order = sorted(range(k), key=lambda c: -sum(labels[:n_r] == c)) + list(range(k, n_groups))
@@ -298,6 +340,7 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
     a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
       f'font-family="{FONT}" role="img" aria-labelledby="t d">')
     a(f'<title id="t">Spectral code graph of {len(repos)} repositories</title>')
+    a(f'<desc id="f">Featured: ' + escape(", ".join(names[i] for i in sorted(feat))) + '.</desc>')
     a(f'<desc id="d">Bipartite graph of repositories and languages, grouped into {k} spectral clusters: '
       + escape("; ".join(cnames[c] for c in order)) + '.</desc>')
     a("""<style>
@@ -318,8 +361,8 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
 
     # header
     a(f'<text x="40" y="34" font-size="15" font-weight="700" fill="{T["fg"]}">~/code-graph</text>')
-    a(f'<text x="40" y="54" font-size="11.5" fill="{T["muted"]}">every public repo since {ylist[0]}, '
-      f'clustered by the languages it is written in</text>')
+    a(f'<text x="40" y="54" font-size="11.5" fill="{T["muted"]}">projects since {ylist[0]}, '
+      f'clustered by the languages they are written in · labeled = featured</text>')
     for j, y in enumerate(ylist):
         last = j == len(ylist) - 1
         if last:
@@ -334,7 +377,7 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
     a('<g fill="none">')
     for i, j, w in sorted(edges, key=lambda e: e[2]):
         c = col(labels[i]) if labels[i] == labels[j] else T["edge"]
-        op = 0.18 + 0.5 * w
+        op = (0.3 + 0.55 * w) if i in feat else (0.1 + 0.25 * w)
         a(f'<path class="e" style="animation-delay:{delay[i]:.2f}s" pathLength="1" '
           f'd="M{P[i,0]:.1f} {P[i,1]:.1f}L{P[j,0]:.1f} {P[j,1]:.1f}" stroke="{c}" '
           f'stroke-opacity="{op:.2f}" stroke-width="{0.6 + 1.6 * w:.2f}"/>')
@@ -347,9 +390,16 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
         if i in recent:
             a(f'<circle class="p" style="animation-delay:{GROW_S + 1:.1f}s" cx="{x:.1f}" cy="{y:.1f}" '
               f'r="{r:.1f}" fill="none" stroke="{c}" stroke-width="1.2"/>')
-        if i < n_r:
+        if i in feat:
+            a(f'<g class="n" style="animation-delay:{delay[i]:.2f}s">'
+              f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r + 3.5:.1f}" fill="none" stroke="{c}" '
+              f'stroke-opacity=".55" stroke-width="1.3"/>'
+              f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{c}"/>'
+              f'<title>{escape(names[i])} ({repos[i]["created"][:4]})</title></g>')
+        elif i < n_r:
             a(f'<circle class="n" style="animation-delay:{delay[i]:.2f}s" cx="{x:.1f}" cy="{y:.1f}" '
-              f'r="{r:.1f}" fill="{c}"><title>{escape(names[i])} ({repos[i]["created"][:4]})</title></circle>')
+              f'r="{r:.1f}" fill="{c}" fill-opacity=".55">'
+              f'<title>{escape(names[i])} ({repos[i]["created"][:4]})</title></circle>')
         else:
             a(f'<rect class="n" style="animation-delay:{delay[i]:.2f}s" x="{x - r:.1f}" y="{y - r:.1f}" '
               f'width="{2 * r:.1f}" height="{2 * r:.1f}" rx="3" fill="{c}" fill-opacity=".18" stroke="{c}" '
@@ -358,10 +408,9 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
     # labels
     for i, (lx, ly, anchor) in placed.items():
         is_lang = i >= n_r
-        weight = 'font-weight="700" ' if is_lang else ""
+        size, fill = (10.5, T["muted"]) if is_lang else (12.5, T["fg"])
         a(f'<text class="l" style="animation-delay:{delay[i] + 0.15:.2f}s" x="{lx:.1f}" y="{ly:.1f}" '
-          f'text-anchor="{anchor}" font-size="{12 if is_lang else 9.5}" '
-          f'{weight}fill="{T["fg"] if is_lang else T["muted"]}">'
+          f'text-anchor="{anchor}" font-size="{size}" font-weight="700" fill="{fill}">'
           f'{escape(names[i])}</text>')
 
     # legend (wraps) + footer
@@ -381,8 +430,8 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
     gap = vals[k] - vals[k - 1]
     fy = ly + 28
     a(f'<text x="40" y="{fy}" font-size="10.5" fill="{T["muted"]}">'
-      f'{n_r} repos · {len(langs)} languages · square = language · ring = pushed in the last 60 days · '
-      f'edge weight = share of a repo’s bytes</text>')
+      f'{len(feat)} featured of {n_r} repos · {len(langs)} languages · square = language · '
+      f'pulse = pushed in the last 60 days · edge weight = share of bytes</text>')
     a(f'<text x="40" y="{fy + 18}" font-size="10.5" fill="{T["muted"]}">'
       f'largest component: k-means++ on regularized Laplacian eigenvectors, k = {k} by eigengap '
       f'(Δλ = {gap:.3f}) · rebuilt by GitHub Actions</text>')
@@ -397,12 +446,15 @@ def main():
     ap.add_argument("--cache", help="read/write fetched data here (for local runs)")
     args = ap.parse_args()
 
+    cfg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "codegraph.json")
+    cfg = json.load(open(cfg_path)) if os.path.exists(cfg_path) else {}
     if args.cache and os.path.exists(args.cache):
         repos = json.load(open(args.cache))
     else:
-        repos = fetch(args.user)
+        repos = fetch(args.user, cfg)
         if args.cache:
             json.dump(repos, open(args.cache, "w"), indent=1)
+    repos = curate(repos, cfg)
     if len(repos) < 5:
         sys.exit("not enough repositories with language data")
 
@@ -430,7 +482,8 @@ def main():
     # layout: giant component from its spectral embedding, the rest packed in a grid
     P = np.zeros((n, 2))
     sub = A[np.ix_(g, g)]
-    P[g] = into_box(force_layout(sub, Dm[:, None] * vecs[:, 1:3], rng), MAIN, pad=10)
+    mass = np.array([2.2 if i < n_r and repos[i]["label"] else 1.0 for i in g])
+    P[g] = into_box(force_layout(sub, Dm[:, None] * vecs[:, 1:3], rng, mass), MAIN, pad=10)
     # multi-repo components get a full row each, single repos share rows two at a time
     big = [c for c in comps[1:] if sum(i < n_r for i in c) >= 2]
     one = [c for c in comps[1:] if sum(i < n_r for i in c) < 2]
@@ -445,11 +498,18 @@ def main():
             box = (cx + (cw - w) / 2, cy + ch * 0.25, cx + (cw + w) / 2, cy + ch * 0.68)
             P[c] = into_box(small_layout(c, n_r), box)
 
-    R = np.array([min(11, 2.5 + 0.75 * math.log2(1 + r["bytes"] / 1500)) for r in repos]
-                 + [min(13, 5 + 0.6 * math.log2(1 + lang_bytes[l] / 5000)) for l in langs])
-    texts = [r["name"] for r in repos] + langs
-    sizes = [9.5] * n_r + [12] * len(langs)
-    placed = place_labels(P, R, texts, sizes, fixed=list(range(n_r, len(texts))))
+    def repo_r(r):
+        if r["label"]:
+            return min(11, 6 + 0.5 * math.log2(1 + r["bytes"] / 20000))
+        return min(4.5, 2.2 + 0.3 * math.log2(1 + r["bytes"] / 5000))
+    R = np.array([repo_r(r) for r in repos]
+                 + [min(12, 5 + 0.5 * math.log2(1 + lang_bytes[l] / 20000)) for l in langs])
+    # only featured repos and languages get labels; featured are placed first
+    texts = [r["label"] or "" for r in repos] + langs
+    sizes = [12.5] * n_r + [10.5] * len(langs)
+    feat_idx = [i for i in range(n_r) if repos[i]["label"]]
+    placed = place_labels(P, R + np.array([3.5 if i in feat_idx else 0 for i in range(len(R))]),
+                          texts, sizes, fixed=feat_idx + list(range(n_r, len(texts))))
 
     os.makedirs(args.outdir, exist_ok=True)
     for theme in THEMES:
