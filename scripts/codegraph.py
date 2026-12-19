@@ -5,7 +5,10 @@ Builds a weighted bipartite graph of a user's public repositories and the
 languages they are written in, clusters it with regularized spectral
 clustering, lays it out with a spectrally seeded force simulation, and writes
 animated SVGs (dark and light) in which the graph grows in the order the
-repositories were created.
+repositories were created and then vibrates in its normal modes: each of the
+lowest Laplacian eigenvectors moves the nodes in proportion to their entries,
+at a frequency proportional to sqrt(lambda), as the modes of a drum would.
+--export3d writes a 3D layout of the same graph for render3d (Rust + wgpu).
 
 Only numpy and the standard library are used, so it runs on a stock Actions
 runner. The output depends only on the fetched data, so the workflow commits
@@ -14,7 +17,7 @@ only when the repositories actually change.
 Which repos are featured, merged, pulled in from other owners or hidden is set
 in codegraph.json next to this script.
 
-usage: codegraph.py USER OUTDIR [--cache FILE]
+usage: codegraph.py USER OUTDIR [--cache FILE] [--export3d FILE]
 """
 
 import argparse
@@ -42,16 +45,21 @@ SIDE = (680, 95, 960, 560) # where the smaller components are packed
 GROW_S = 9.0              # seconds the growth animation takes
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 CHAR_W = 0.6              # monospace advance as a fraction of font size
+VIB_MODES = 4             # eigenvectors 2..5 drive the vibration
+VIB_HZ = 0.45             # frequency of the lowest mode; the others scale by sqrt(lambda)
+VIB_AMP = 8.0             # px, for the largest entry of the lowest mode
+VIB_START = GROW_S + 1.5  # vibration starts once the graph has grown
+VIB_STEPS = 8             # samples per sine period; linear interpolation is off by < 0.6 px
 
 THEMES = {
     "dark": {
-        "fg": "#e6edf3", "muted": "#8b949e", "faint": "#30363d", "edge": "#8b949e",
+        "bg": "#0d1117", "fg": "#e6edf3", "muted": "#8b949e", "faint": "#30363d", "edge": "#8b949e",
         "palette": ["#58a6ff", "#3fb950", "#f0883e", "#bc8cff", "#ff7b72",
                     "#d29922", "#39c5cf", "#f778ba", "#a5d6ff", "#7ee787"],
         "solo": "#6e7681",
     },
     "light": {
-        "fg": "#1f2328", "muted": "#59636e", "faint": "#d1d9e0", "edge": "#59636e",
+        "bg": "#ffffff", "fg": "#1f2328", "muted": "#59636e", "faint": "#d1d9e0", "edge": "#59636e",
         "palette": ["#0969da", "#1a7f37", "#bc4c00", "#8250df", "#cf222e",
                     "#9a6700", "#1b7c83", "#bf3989", "#0550ae", "#116329"],
         "solo": "#818b98",
@@ -241,6 +249,24 @@ def force_layout(A, init, rng, mass=None, iters=700):
     return pos
 
 
+def vibration_modes(vals, vecs, g, n):
+    """Normal modes of the giant component, as (lambda, freq Hz, axis, per-node amplitude in px).
+
+    Treating the Laplacian as the stiffness matrix of a spring network, x'' = -L x has
+    solutions u_m sin(sqrt(lambda_m) t): mode m moves every node by its eigenvector
+    entry, at angular frequency sqrt(lambda_m). Successive modes alternate between
+    horizontal and vertical motion so they don't hide each other. The frequencies are
+    incommensurate, so the summed motion never exactly repeats.
+    """
+    modes = []
+    for j, m in enumerate(range(1, min(1 + VIB_MODES, len(g)))):
+        u = vecs[:, m] / np.abs(vecs[:, m]).max()
+        amp = np.zeros(n)
+        amp[g] = VIB_AMP / (1 + 0.3 * j) * u
+        modes.append((vals[m], VIB_HZ * math.sqrt(vals[m] / vals[1]), j % 2, amp))
+    return modes
+
+
 def into_box(pos, box, pad=0):
     x0, y0, x1, y1 = box
     lo, hi = pos.min(0), pos.max(0)
@@ -301,9 +327,35 @@ def place_labels(P, R, texts, sizes, fixed):
     return placed
 
 
-def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P, R, placed):
+def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P, R, placed, modes):
     T = THEMES[theme]
     pal = T["palette"]
+    wave = [math.sin(2 * math.pi * s / VIB_STEPS) for s in range(VIB_STEPS + 1)]
+
+    def timing(hz):
+        return f'dur="{1 / hz:.3f}s" begin="{VIB_START:g}s" repeatCount="indefinite" additive="sum"'
+
+    def shake(i):
+        """SMIL translations, one per mode, that sum to node i's vibration."""
+        out = ""
+        for _, hz, axis, amp in modes:
+            if abs(amp[i]) < 0.05:
+                continue
+            vals_ = ";".join((f"{amp[i] * w:.1f} 0" if axis == 0 else f"0 {amp[i] * w:.1f}") for w in wave)
+            out += (f'<animateTransform attributeName="transform" type="translate" '
+                    f'values="{vals_}" {timing(hz)}/>')
+        return out
+
+    def stretch(i, j):
+        """SMIL offsets for an edge's endpoints, so it stays attached to its vibrating nodes."""
+        out = ""
+        for _, hz, axis, amp in modes:
+            for end, node in (("1", i), ("2", j)):
+                if abs(amp[node]) < 0.05:
+                    continue
+                vals_ = ";".join(f"{amp[node] * w:.1f}" for w in wave)
+                out += (f'<animate attributeName="{"xy"[axis]}{end}" values="{vals_}" {timing(hz)}/>')
+        return out
 
     def col(lab):
         return pal[lab % len(pal)] if lab >= 0 else T["solo"]
@@ -345,7 +397,7 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
 
     o = []
     a = o.append
-    a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+    a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} HEIGHT" width="{W}" height="HEIGHT" '
       f'font-family="{FONT}" role="img" aria-labelledby="t d">')
     a(f'<title id="t">Spectral code graph of {len(repos)} repositories</title>')
     a(f'<desc id="f">Featured: ' + escape(", ".join(names[i] for i in sorted(feat))) + '.</desc>')
@@ -386,15 +438,16 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
     for i, j, w in sorted(edges, key=lambda e: e[2]):
         c = col(labels[i]) if labels[i] == labels[j] else T["edge"]
         op = (0.3 + 0.55 * w) if i in feat else (0.1 + 0.25 * w)
-        a(f'<path class="e" style="animation-delay:{delay[i]:.2f}s" pathLength="1" '
-          f'd="M{P[i,0]:.1f} {P[i,1]:.1f}L{P[j,0]:.1f} {P[j,1]:.1f}" stroke="{c}" '
-          f'stroke-opacity="{op:.2f}" stroke-width="{0.6 + 1.6 * w:.2f}"/>')
+        a(f'<line class="e" style="animation-delay:{delay[i]:.2f}s" pathLength="1" '
+          f'x1="{P[i,0]:.1f}" y1="{P[i,1]:.1f}" x2="{P[j,0]:.1f}" y2="{P[j,1]:.1f}" stroke="{c}" '
+          f'stroke-opacity="{op:.2f}" stroke-width="{0.6 + 1.6 * w:.2f}">{stretch(i, j)}</line>')
     a('</g>')
 
     # nodes
     for i in range(len(names)):
         c = col(labels[i])
         x, y, r = P[i, 0], P[i, 1], R[i]
+        a(f'<g>{shake(i)}')
         if i in recent:
             a(f'<circle class="p" style="animation-delay:{GROW_S + 1:.1f}s" cx="{x:.1f}" cy="{y:.1f}" '
               f'r="{r:.1f}" fill="none" stroke="{c}" stroke-width="1.2"/>')
@@ -412,14 +465,15 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
             a(f'<rect class="n" style="animation-delay:{delay[i]:.2f}s" x="{x - r:.1f}" y="{y - r:.1f}" '
               f'width="{2 * r:.1f}" height="{2 * r:.1f}" rx="3" fill="{c}" fill-opacity=".18" stroke="{c}" '
               f'stroke-width="1.6"><title>{escape(names[i])}</title></rect>')
+        a('</g>')
 
     # labels
     for i, (lx, ly, anchor) in placed.items():
         is_lang = i >= n_r
         size, fill = (10.5, T["muted"]) if is_lang else (12.5, T["fg"])
-        a(f'<text class="l" style="animation-delay:{delay[i] + 0.15:.2f}s" x="{lx:.1f}" y="{ly:.1f}" '
-          f'text-anchor="{anchor}" font-size="{size}" font-weight="700" fill="{fill}">'
-          f'{escape(names[i])}</text>')
+        a(f'<g>{shake(i)}<text class="l" style="animation-delay:{delay[i] + 0.15:.2f}s" x="{lx:.1f}" '
+          f'y="{ly:.1f}" text-anchor="{anchor}" font-size="{size}" font-weight="700" fill="{fill}">'
+          f'{escape(names[i])}</text></g>')
 
     # legend (wraps) + footer
     items = [(col(c), f"{cnames[c]} ({int((labels[:n_r] == c).sum())})") for c in order]
@@ -443,8 +497,68 @@ def render(theme, repos, langs, edges, lang_bytes, labels, k, n_groups, vals, P,
     a(f'<text x="40" y="{fy + 18}" font-size="10.5" fill="{T["muted"]}">'
       f'largest component: k-means++ on regularized Laplacian eigenvectors, k = {k} by eigengap '
       f'(Δλ = {gap:.3f}) · rebuilt by GitHub Actions</text>')
+
+    # spectrum: every eigenvalue of the giant component on [0, 2]; the modes that drive the motion
+    # are drawn tall and flash at their own frequency
+    sy = fy + 62
+    x0, x1 = 40, 960
+
+    def sx(lam):
+        return x0 + (x1 - x0) * lam / 2
+    a(f'<text x="40" y="{sy - 26}" font-size="10.5" fill="{T["muted"]}">'
+      f'normal modes: nodes move along Laplacian eigenvectors 2–{1 + len(modes)} at frequency ∝ √λ '
+      f'(periods ' + ", ".join(f"{1 / hz:.2f}" for _, hz, _, _ in modes) + ' s)</text>')
+    a(f'<line x1="{x0}" x2="{x1}" y1="{sy}" y2="{sy}" stroke="{T["faint"]}"/>')
+    for lam in vals[1:]:
+        a(f'<line x1="{sx(lam):.1f}" x2="{sx(lam):.1f}" y1="{sy - 5}" y2="{sy}" stroke="{T["muted"]}" '
+          f'stroke-opacity=".6"/>')
+    for lam, hz, _, _ in modes:
+        a(f'<line x1="{sx(lam):.1f}" x2="{sx(lam):.1f}" y1="{sy - 16}" y2="{sy}" stroke="{T["fg"]}" '
+          f'stroke-width="1.6"><animate attributeName="stroke-opacity" values="1;.2;1" '
+          f'dur="{1 / hz:.3f}s" begin="{VIB_START:g}s" repeatCount="indefinite"/></line>')
+    a(f'<text x="{sx(modes[-1][0]) + 6:.1f}" y="{sy - 7}" font-size="9.5" fill="{T["fg"]}">'
+      f'λ₂–λ{"₀₁₂₃₄₅₆₇₈₉"[1 + len(modes)]}</text>')
+    for lam, txt, anchor in ((0, "λ = 0", "start"), (2, "2", "end")):
+        a(f'<text x="{sx(lam):.0f}" y="{sy + 14}" text-anchor="{anchor}" font-size="9.5" '
+          f'fill="{T["muted"]}">{txt}</text>')
     a('</svg>')
-    return "\n".join(o)
+    return "\n".join(o).replace("HEIGHT", str(int(sy + 24)), 2)
+
+
+def export_3d(path, repos, langs, edges, labels, g, A, R):
+    """3D layout of the giant component, from eigenvectors 2..4, for render3d to draw.
+
+    Same recipe as the 2D picture: spectral coordinates seed a force layout, now in three
+    dimensions, so clusters that overlap in the plane can pull apart in depth.
+    """
+    n_r = len(repos)
+    # Laid out from coarsened inputs (weights to 0.05, radii to 0.5 px), so ordinary pushes, which
+    # shift byte counts a little, leave the file unchanged and the workflow skips the re-render.
+    sub = np.round(A[np.ix_(g, g)] * 20) / 20
+    _, vecs, Dm = spectral(sub)
+    rng = np.random.default_rng(SEED + 1)
+    mass = np.array([2.2 if i < n_r and repos[i]["label"] else 1.0 for i in g])
+    pos = force_layout(sub, Dm[:, None] * vecs[:, 1:4], rng, mass, iters=900)
+    pos -= pos.mean(0)
+    # principal axes: x = longest, so render3d can spin the graph about it and keep it filling a wide frame
+    _, axes = np.linalg.eigh(np.cov(pos.T))
+    axes = axes[:, ::-1] * np.sign(axes[np.abs(axes).argmax(0), range(3)])[::-1]
+    pos = pos @ axes
+    pos /= np.sqrt((pos ** 2).sum(1)).max()
+    local = {node: j for j, node in enumerate(g)}
+
+    def colors(lab):
+        return {t: (T["palette"][lab % len(T["palette"])] if lab >= 0 else T["solo"]) for t, T in THEMES.items()}
+    nodes = [{"p": [round(float(v), 4) for v in pos[j]], "r": round(float(R[i]) * 2) / 2,
+              "kind": "lang" if i >= n_r else "featured" if repos[i]["label"] else "repo",
+              "name": langs[i - n_r] if i >= n_r else repos[i]["label"] or repos[i]["name"],
+              "color": colors(labels[i])} for j, i in enumerate(g)]
+    out_edges = [{"a": local[i], "b": local[j], "w": round(float(w) * 20) / 20,
+                  "color": colors(labels[i]) if labels[i] == labels[j] else {t: T["edge"] for t, T in THEMES.items()}}
+                 for i, j, w in edges if i in local and j in local]
+    with open(path, "w") as f:
+        json.dump({"themes": {t: {"bg": T["bg"]} for t, T in THEMES.items()},
+                   "nodes": nodes, "edges": out_edges}, f, indent=1)
 
 
 def main():
@@ -452,6 +566,7 @@ def main():
     ap.add_argument("user")
     ap.add_argument("outdir")
     ap.add_argument("--cache", help="read/write fetched data here (for local runs)")
+    ap.add_argument("--export3d", help="write a 3D layout of the giant component here, for render3d")
     args = ap.parse_args()
 
     cfg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "codegraph.json")
@@ -519,11 +634,14 @@ def main():
     placed = place_labels(P, R + np.array([3.5 if i in feat_idx else 0 for i in range(len(R))]),
                           texts, sizes, fixed=feat_idx + list(range(n_r, len(texts))))
 
+    modes = vibration_modes(vals, vecs, g, n)
     os.makedirs(args.outdir, exist_ok=True)
     for theme in THEMES:
-        svg = render(theme, repos, langs, edges, lang_bytes, labels, k, nxt, vals, P, R, placed)
+        svg = render(theme, repos, langs, edges, lang_bytes, labels, k, nxt, vals, P, R, placed, modes)
         with open(os.path.join(args.outdir, f"code-graph-{theme}.svg"), "w") as f:
             f.write(svg + "\n")
+    if args.export3d:
+        export_3d(args.export3d, repos, langs, edges, labels, g, A, R)
     print(f"{n_r} repos, {len(langs)} languages, {len(comps)} components, "
           f"giant={len(g)} nodes, k={k}, lambda2={vals[1]:.4f}")
 

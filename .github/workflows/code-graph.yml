@@ -9,6 +9,7 @@ on:
     paths:
       - scripts/codegraph.py
       - scripts/codegraph.json
+      - scripts/render3d/**
       - .github/workflows/code-graph.yml
 
 permissions:
@@ -27,10 +28,43 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy==2.5.5
-      - name: Build the graph
-        run: python scripts/codegraph.py "${{ github.repository_owner }}" assets
+
+      - name: Build the graph (2D SVGs + 3D layout)
+        run: python scripts/codegraph.py "${{ github.repository_owner }}" assets --export3d assets/code-graph-3d.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # The 3D layout is coarsened so it only changes when the graph really does; re-render the
+      # (large) animated PNGs only when it, or the renderer, changed since the last render.
+      - name: Does the 3D render need updating?
+        id: stamp
+        run: |
+          want=$(cat assets/code-graph-3d.json scripts/render3d/Cargo.lock scripts/render3d/src/* | sha256sum | cut -d' ' -f1)
+          echo "want=$want" >> "$GITHUB_OUTPUT"
+          if [ "$want" = "$(cat assets/code-graph-3d.sha256 2>/dev/null)" ]; then
+            echo "3D render up to date"
+          else
+            echo "render=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # No GPU on the runner: wgpu renders on Mesa's lavapipe, a software Vulkan driver.
+      - name: Install lavapipe
+        if: steps.stamp.outputs.render == 'true'
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends mesa-vulkan-drivers
+      - uses: Swatinem/rust-cache@v2
+        if: steps.stamp.outputs.render == 'true'
+        with:
+          workspaces: scripts/render3d
+      - name: Render the 3D graph (wgpu on lavapipe)
+        if: steps.stamp.outputs.render == 'true'
+        # a failed 3D render shouldn't hold back the 2D update; it shows as a warning on the run
+        continue-on-error: true
+        env:
+          WGPU_BACKEND: vulkan
+        run: |
+          cargo run --release --locked --manifest-path scripts/render3d/Cargo.toml -- assets/code-graph-3d.json assets
+          echo "${{ steps.stamp.outputs.want }}" > assets/code-graph-3d.sha256
+
       - name: Commit if it changed
         run: |
           git config user.name "github-actions[bot]"

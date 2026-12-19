@@ -1,0 +1,18 @@
+[package]
+name = "render3d"
+version = "0.1.0"
+edition = "2024"
+description = "Renders the 3D spectral code graph to an animated PNG with wgpu (lavapipe on CI)"
+publish = false
+
+[dependencies]
+bytemuck = { version = "1", features = ["derive"] }
+glam = { version = "0.34", features = ["bytemuck"] }
+png = "0.18"
+pollster = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wgpu = "31"
+
+[profile.release]
+opt-level = 3

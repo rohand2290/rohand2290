@@ -15,7 +15,14 @@
   <img src="assets/code-graph-light.svg" alt="Animated graph of my projects since 2019, linked to the languages they are written in and grouped by spectral clustering. Featured: Quire, ProteinLens, spectrolith, SchemaLoom, BruinBites, CytoFlow, Glutaview and more">
 </picture>
 
-<sub>My projects since 2019, grouped by spectral clustering and rebuilt weekly by a <a href=".github/workflows/code-graph.yml">GitHub Action</a>.</sub>
+<sub>My projects since 2019, grouped by spectral clustering. Once the graph has grown it vibrates in its normal modes: nodes move along Laplacian eigenvectors 2–5, each at a frequency proportional to √λ.</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/code-graph-3d-dark.png">
+  <img src="assets/code-graph-3d-light.png" width="100%" alt="The same graph in 3D, slowly turning about its longest axis: repositories are lit spheres, languages are glass cubes, featured projects are ringed">
+</picture>
+
+<sub>The same graph in 3D, laid out from three eigenvectors and ray-traced in <a href="scripts/render3d">Rust + wgpu</a> on a GitHub runner with no GPU (Mesa's lavapipe software Vulkan driver). Both are rebuilt weekly by a <a href=".github/workflows/code-graph.yml">GitHub Action</a>.</sub>
 
 ## About
 
