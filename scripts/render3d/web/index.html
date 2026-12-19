@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>~/code-graph</title>
+<meta name="description" content="Interactive 3D spectral graph of my repositories and the languages they are written in.">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  a { color: inherit; }
+  header { padding: 22px 24px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h1 { font-size: 15px; margin: 0; }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  #stage { position: relative; height: min(74vh, 760px); margin: 8px 0 4px; overflow: hidden; }
+  canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; outline: none; }
+  canvas.dragging { cursor: grabbing; }
+  canvas.over { cursor: pointer; }
+  #labels { position: absolute; inset: 0; pointer-events: none; }
+  .lbl {
+    position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 700; font-size: 13px;
+    will-change: transform; transition: opacity .25s;
+    text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 4px var(--bg);
+  }
+  .lbl.lang { font-size: 11px; color: var(--muted); }
+  #tip {
+    position: absolute; pointer-events: none; display: none; max-width: 280px;
+    background: var(--bg); border: 1px solid var(--faint); border-radius: 6px; padding: 7px 9px; font-size: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  }
+  #tip b { display: block; }
+  #tip span { color: var(--muted); }
+  #legend { display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 0 20px; }
+  #legend button {
+    font: inherit; font-size: 12px; color: var(--fg); background: none; cursor: pointer;
+    border: 1px solid transparent; border-radius: 14px; padding: 3px 10px 3px 8px;
+  }
+  #legend button:hover, #legend button[aria-pressed="true"] { border-color: var(--faint); }
+  #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  footer { color: var(--muted); padding: 14px 24px 28px; font-size: 11.5px; }
+  #fallback { display: none; width: 100%; max-width: 960px; margin: 0 auto; }
+  #status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>~/code-graph</h1>
+    <p class="sub" id="sub">loading…</p>
+  </div>
+  <a href="https://github.com/rohand2290" class="sub">github.com/rohand2290 ↗</a>
+</header>
+<div id="stage">
+  <canvas id="c" tabindex="0" aria-label="Interactive 3D graph of repositories and languages"></canvas>
+  <div id="labels"></div>
+  <div id="tip" role="tooltip"></div>
+  <div id="status"></div>
+</div>
+<img id="fallback" alt="3D graph of repositories and the languages they are written in">
+<nav id="legend" aria-label="Clusters"></nav>
+<footer>
+  drag to orbit · scroll or pinch to zoom · click a cluster to fly there · click a sphere to open the repository<br>
+  Spheres are repositories, cubes are languages, edges are each language's share of a repo's bytes; colours are spectral
+  clusters (k-means++ on regularized Laplacian eigenvectors). Drawn by the same Rust + wgpu renderer as my
+  <a href="https://github.com/rohand2290">README</a>'s animation, compiled to WebAssembly ·
+  <a href="https://github.com/rohand2290/rohand2290/tree/main/scripts/render3d">source</a>
+</footer>
+<script type="module">
+import init, { App } from "./render3d.js";
+
+const $ = (id) => document.getElementById(id);
+const canvas = $("c"), stage = $("stage"), labelsEl = $("labels"), tip = $("tip");
+const graph = await (await fetch("graph.json")).json();
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const themeName = () => (dark.matches ? "dark" : "light");
+const theme = () => graph.themes[themeName()];
+const color = (g) => (g >= 0 ? theme().palette[g % theme().palette.length] : theme().solo);
+
+function applyTheme() {
+  const t = theme();
+  for (const k of ["bg", "fg", "muted", "faint"]) document.documentElement.style.setProperty(`--${k}`, t[k]);
+  for (const b of $("legend").querySelectorAll("button")) b.querySelector("i").style.background = color(+b.dataset.group);
+  for (const l of labels) if (!l.lang) l.el.style.color = t.fg;
+}
+
+const nodes = graph.nodes;
+const firstYear = Math.min(...nodes.filter((n) => n.kind !== "lang").map((n) => +n.created.slice(0, 4)));
+$("sub").textContent = `${graph.meta.repos} projects since ${firstYear}, clustered by the languages they are written in`;
+const repoCount = nodes.map((_, i) => graph.edges.filter((e) => e.b === i).length);
+
+// labels: featured repos always, languages while their cluster is selected
+const labels = [];
+nodes.forEach((n, i) => {
+  if (n.kind === "repo") return;
+  const el = document.createElement("div");
+  el.className = "lbl" + (n.kind === "lang" ? " lang" : "");
+  el.textContent = n.name;
+  el.style.opacity = 0;
+  labelsEl.append(el);
+  labels.push({ i, el, lang: n.kind === "lang", group: n.group });
+});
+
+// legend: one button per cluster, flying the camera there
+let focused = -1;
+let pauseSpin = () => {}; // replaced once the renderer is up
+graph.groups.forEach((g, k) => {
+  const b = document.createElement("button");
+  b.dataset.group = g.id;
+  b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<i></i>${g.name} (${g.repos})`;
+  b.title = g.featured.length ? g.featured.join(", ") : `${g.repos} repos`;
+  b.onclick = () => select(focused === k ? -1 : k);
+  $("legend").append(b);
+});
+applyTheme();
+
+function select(k) {
+  focused = k;
+  app?.focus(k);
+  $("legend").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === k)));
+  pauseSpin();
+}
+
+let app;
+const dpr = () => Math.min(devicePixelRatio || 1, 2);
+function size() {
+  canvas.width = Math.round(stage.clientWidth * dpr());
+  canvas.height = Math.round(stage.clientHeight * dpr());
+}
+size();
+try {
+  await init();
+  app = await App.create(canvas, JSON.stringify(graph), themeName());
+} catch (err) {
+  console.error(err);
+  // no WebGPU or WebGL2: show the still picture instead
+  stage.style.display = "none";
+  const img = $("fallback");
+  img.src = `code-graph-3d-still-${themeName()}.svg`;
+  img.style.display = "block";
+}
+
+if (app) {
+  new ResizeObserver(() => { size(); app.resize(canvas.width, canvas.height); }).observe(stage);
+  dark.addEventListener("change", () => { applyTheme(); app.set_theme(themeName()); });
+
+  let pos = new Float32Array(0), hover = -1, spinTimer;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  // stop the idle spin while someone is interacting, and pick it back up after a while
+  pauseSpin = () => {
+    app.set_spin(false);
+    clearTimeout(spinTimer);
+    if (!reduced.matches) spinTimer = setTimeout(() => app.set_spin(true), 6000);
+  };
+
+  // picking: the node whose on-screen disc is under the pointer, closest centre wins
+  function pick(x, y) {
+    let best = -1, bestD = Infinity;
+    for (let i = 0; i < nodes.length; i++) {
+      const [px, py, r, s] = [pos[4 * i], pos[4 * i + 1], pos[4 * i + 2], pos[4 * i + 3]];
+      if (s < 0.6) continue;
+      const d = Math.hypot(px - x, py - y);
+      if (d < Math.max(r, 6 * dpr()) + 4 * dpr() && d < bestD) { best = i; bestD = d; }
+    }
+    return best;
+  }
+
+  function showTip(i, x, y) {
+    if (i < 0) { tip.style.display = "none"; return; }
+    const n = nodes[i];
+    const what = n.kind === "lang"
+      ? `language · ${repoCount[i]} repo${repoCount[i] === 1 ? "" : "s"}`
+      : `${n.created.slice(0, 4)} · ${n.langs.slice(0, 3).join(", ")}`;
+    const group = graph.groups.find((g) => g.id === n.group);
+    tip.innerHTML = `<b></b><span></span><br><span></span>`;
+    tip.children[0].textContent = n.name;
+    tip.children[1].textContent = what;
+    tip.children[3].textContent = group ? `cluster: ${group.name}` : "one-off";
+    tip.style.display = "block";
+    const left = Math.min(x / dpr() + 14, stage.clientWidth - tip.offsetWidth - 8);
+    tip.style.transform = `translate(${left}px, ${y / dpr() + 14}px)`;
+  }
+
+  let drag = null;
+  canvas.addEventListener("pointerdown", (e) => {
+    drag = { x: e.clientX, y: e.clientY, moved: 0, id: e.pointerId };
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add("dragging");
+    pauseSpin();
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = (e.clientX - r.left) * dpr(), y = (e.clientY - r.top) * dpr();
+    if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      drag.moved += Math.abs(dx) + Math.abs(dy);
+      drag.x = e.clientX; drag.y = e.clientY;
+      app.drag(dx, dy);
+      showTip(-1);
+      return;
+    }
+    hover = pick(x, y);
+    canvas.classList.toggle("over", hover >= 0 && !!nodes[hover].url);
+    showTip(hover, x, y);
+  });
+  canvas.addEventListener("pointerup", (e) => {
+    canvas.classList.remove("dragging");
+    const click = drag && drag.moved < 6;
+    drag = null;
+    if (!click) return;
+    const r = canvas.getBoundingClientRect();
+    const i = pick((e.clientX - r.left) * dpr(), (e.clientY - r.top) * dpr());
+    if (i >= 0 && nodes[i].url) window.open(nodes[i].url, "_blank", "noopener");
+    else if (i >= 0) select(graph.groups.findIndex((g) => g.id === nodes[i].group));
+  });
+  canvas.addEventListener("pointerleave", () => { hover = -1; showTip(-1); });
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    app.zoom(Math.exp(e.deltaY * 0.0015));
+    pauseSpin();
+  }, { passive: false });
+  canvas.addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, -30], ArrowDown: [0, 30] }[e.key];
+    if (step) { app.drag(...step); pauseSpin(); e.preventDefault(); }
+    if (e.key === "+" || e.key === "=") app.zoom(0.85);
+    if (e.key === "-") app.zoom(1.18);
+    if (e.key === "Escape") select(-1);
+  });
+
+  if (reduced.matches) app.set_spin(false);
+
+  function loop(t) {
+    pos = app.frame(t);
+    const sel = focused >= 0 ? graph.groups[focused].id : null;
+    for (const l of labels) {
+      const [x, y, r, s] = [pos[4 * l.i], pos[4 * l.i + 1], pos[4 * l.i + 2], pos[4 * l.i + 3]];
+      const show = s > 0.6 && (!l.lang || l.group === sel || l.i === hover);
+      const dim = sel !== null && l.group !== sel;
+      l.el.style.opacity = show ? (dim ? 0.3 : 1) : 0;
+      if (show) l.el.style.transform = `translate(${(x + r) / dpr() + 6}px, ${y / dpr() - 9}px)`;
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
