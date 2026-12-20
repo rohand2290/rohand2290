@@ -9,23 +9,33 @@ on:
     paths:
       - .github/code-graph.json
       - .github/workflows/code-graph.yml
+      - scripts/**
 
 concurrency:
   group: code-graph
   cancel-in-progress: true
 
 jobs:
-  # The README image and the interactive page, both drawn by gh-render
-  # (https://github.com/rohand2290/gh-render): graph data -> 3D render on lavapipe -> AVIF + SVG.
+  # The README image and the interactive page. The graph (clustering and 3D layout) is built
+  # here by scripts/codegraph.py; gh-render (https://github.com/rohand2290/gh-render) only
+  # draws it: 3D render on lavapipe -> AVIF + SVG, plus the WebGPU page.
   render:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet numpy==2.5.5
+      - name: Build the graph
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/codegraph.py ${{ github.repository_owner }} assets/code-graph-3d.json --config .github/code-graph.json
       - uses: rohand2290/gh-render@v1
         with:
-          config: .github/code-graph.json
+          graph: assets/code-graph-3d.json
           footer: "ray-traced with gh-render (Rust + wgpu) on a GitHub runner with no GPU (Mesa lavapipe) · explore it live: rdesh.xyz/rohand2290"
           site: _site
       - name: Commit if it changed

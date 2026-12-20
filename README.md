@@ -18,7 +18,7 @@
 </picture>
 </a>
 
-<sub>My projects since 2019 in 3D: spheres are repos, cubes are languages, and each spectral cluster is wrapped in its own cell. Ray-traced on a GitHub runner with no GPU (Mesa lavapipe) and rebuilt weekly by <a href="https://github.com/rohand2290/gh-render">gh-render</a>, my Rust + wgpu renderer packaged as a GitHub Action. <a href="https://rdesh.xyz/rohand2290/">Click it to explore it live</a>, compiled to WebAssembly.</sub>
+<sub>My projects since 2019 in 3D: spheres are repos, cubes are languages, and each <a href="scripts/codegraph.py">spectral cluster</a> is wrapped in its own cell. Ray-traced on a GitHub runner with no GPU (Mesa lavapipe) and rebuilt weekly by <a href="https://github.com/rohand2290/gh-render">gh-render</a>, my Rust + wgpu renderer packaged as a GitHub Action. <a href="https://rdesh.xyz/rohand2290/">Click it to explore it live</a>, compiled to WebAssembly.</sub>
 
 ## About
 
