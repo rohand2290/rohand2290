@@ -311,7 +311,7 @@ fn distance_at(px: vec2<i32>) -> f32 {
 
 // circle of confusion, in pixels, for a surface at distance d
 fn coc(d: f32) -> f32 {
-    return min(g.dof.y * abs(d - g.dof.x) / d, 24.0);
+    return min(g.dof.y * abs(d - g.dof.x) / d, 36.0);
 }
 
 // gather depth of field: blur each pixel by its own circle of confusion, but only take

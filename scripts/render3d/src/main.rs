@@ -1,46 +1,48 @@
-//! Renders the README image: an animated WebP of the 3D graph's story (see story.rs) in an
-//! SVG whose labels track the nodes, and a still version for people who prefer reduced motion.
+//! Renders the README image: the 3D graph's story (see story.rs) as an animated AVIF card with
+//! its labels drawn into every frame (card.rs), and a still SVG card for people who prefer
+//! reduced motion.
 //!
-//! usage: render3d GRAPH.json OUTDIR [--size WxH] [--fps N] [--quality Q] [--dump DIR]
+//! usage: render3d GRAPH.json OUTDIR [--scale S] [--fps N] [--crf Q] [--dump DIR]
+//! Needs ffmpeg with an AV1 encoder (libsvtav1 or libaom-av1) on the PATH.
+
+mod card;
 
 use std::{fs, path::PathBuf};
 
 use render3d::{
     gpu::{FrameData, Renderer},
-    overlay::{self, Track},
-    scene::{Graph, Scene, View, project, linear_to_srgb, srgb_to_linear},
+    overlay::{self, Still},
+    scene::{Graph, Scene, View, linear_to_srgb, project, srgb_to_linear},
     story::Story,
 };
 
 const SUPERSAMPLE: u32 = 2;
 const TARGET_FMT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
 const HINT: &str = "ray-traced with Rust + wgpu on a GitHub runner with no GPU (Mesa lavapipe) · explore it live: rdesh.xyz/rohand2290";
+/// The card's layout size (the SVG's units); `--scale` sets how many pixels a unit gets.
+const CARD_W: f32 = 800.0;
+const PICTURE_H: f32 = 450.0;
 
 struct Args {
     graph: PathBuf,
     outdir: PathBuf,
-    width: u32,
-    height: u32,
+    scale: f32,
     fps: f32,
-    quality: f32,
+    crf: u32,
     dump: Option<PathBuf>,
 }
 
 fn parse_args() -> Args {
-    let usage = "usage: render3d GRAPH.json OUTDIR [--size WxH] [--fps N] [--quality Q] [--dump DIR]";
+    let usage = "usage: render3d GRAPH.json OUTDIR [--scale S] [--fps N] [--crf Q] [--dump DIR]";
     let mut it = std::env::args().skip(1);
-    let mut a = Args { graph: PathBuf::new(), outdir: PathBuf::new(), width: 800, height: 450, fps: 10.0, quality: 52.0, dump: None };
+    let mut a = Args { graph: PathBuf::new(), outdir: PathBuf::new(), scale: 1.5, fps: 24.0, crf: 32, dump: None };
     let mut pos = Vec::new();
     while let Some(arg) = it.next() {
         let mut val = || it.next().expect(usage);
         match arg.as_str() {
-            "--size" => {
-                let v = val();
-                let (w, h) = v.split_once('x').expect(usage);
-                (a.width, a.height) = (w.parse().expect(usage), h.parse().expect(usage));
-            }
+            "--scale" => a.scale = val().parse().expect(usage),
             "--fps" => a.fps = val().parse().expect(usage),
-            "--quality" => a.quality = val().parse().expect(usage),
+            "--crf" => a.crf = val().parse().expect(usage),
             "--dump" => a.dump = Some(val().into()),
             _ => pos.push(PathBuf::from(arg)),
         }
@@ -145,22 +147,20 @@ fn downsample(src: &[u8], w: u32, h: u32, f: u32) -> Vec<u8> {
     out
 }
 
-fn webp_encoder(w: u32, h: u32, quality: f32) -> webp_animation::Encoder {
+/// A single lossy WebP frame, for the still card.
+fn webp_still(rgba: &[u8], w: u32, h: u32) -> Vec<u8> {
     use webp_animation::{EncoderOptions, EncodingConfig, EncodingType, LossyEncodingConfig};
     let options = EncoderOptions {
         encoding_config: Some(EncodingConfig {
             encoding_type: EncodingType::Lossy(LossyEncodingConfig { use_sharp_yuv: true, ..LossyEncodingConfig::new_from_default_preset() }),
-            quality,
+            quality: 82.0,
             method: 6,
         }),
-        // let libwebp choose keyframes and per-frame lossy/lossless for the smallest file
-        minimize_size: true,
-        allow_mixed: true,
-        kmax: 60,
-        kmin: 20,
         ..Default::default()
     };
-    webp_animation::Encoder::new_with_options((w, h), options).expect("webp encoder")
+    let mut enc = webp_animation::Encoder::new_with_options((w, h), options).expect("webp encoder");
+    enc.add_frame(rgba, 0).expect("webp frame");
+    enc.finalize(1000).expect("webp finalize").to_vec()
 }
 
 fn write_png(path: &std::path::Path, rgba: &[u8], w: u32, h: u32) {
@@ -174,10 +174,13 @@ fn main() {
     let args = parse_args();
     let graph: Graph = serde_json::from_str(&fs::read_to_string(&args.graph).expect("cannot read graph json")).expect("bad graph json");
     fs::create_dir_all(&args.outdir).expect("cannot create outdir");
-    let (w, h) = (args.width, args.height);
-    let aspect = w as f32 / h as f32;
-    let mut off = Offscreen::new(w * SUPERSAMPLE, h * SUPERSAMPLE);
-    let (fw, fh) = (w as f32, h as f32);
+    let fonts = card::Fonts::load();
+    let (pw, _) = card::Canvas::size(CARD_W, PICTURE_H, args.scale);
+    let ph = (PICTURE_H * args.scale).round() as u32; // the picture, in device pixels
+    let aspect = pw as f32 / ph as f32;
+    let mut off = Offscreen::new(pw * SUPERSAMPLE, ph * SUPERSAMPLE);
+    let aperture_scale = SUPERSAMPLE as f32 * args.scale;
+    let mut stills: Vec<(String, Scene, Vec<(usize, f32, f32)>, Vec<u8>)> = Vec::new();
 
     for theme in graph.themes.keys() {
         let started = std::time::Instant::now();
@@ -185,73 +188,92 @@ fn main() {
         let story = Story::new(&scene, aspect);
         let n = (story.duration * args.fps).round() as usize;
         let dt = story.duration / n as f32;
-        let frame_ms: Vec<u32> = (0..=n).map(|f| (f as f32 * dt * 1000.0).round() as u32).collect();
+        let render = |off: &mut Offscreen, view: &View, growth: f32, shrink: f32| {
+            let px = off.render(&scene.frame(view, growth, shrink));
+            downsample(&px, pw * SUPERSAMPLE, ph * SUPERSAMPLE, SUPERSAMPLE)
+        };
 
-        // which labels to track: featured repos always, languages while their group is visited
+        // featured repos are labelled throughout, languages while their group is visited
         let labelled: Vec<usize> = (0..scene.nodes.len()).filter(|&i| !matches!(graph.nodes[i].kind.as_str(), "repo")).collect();
-        let mut tracks: Vec<Track> = labelled.iter().map(|&node| Track { node, frames: Vec::with_capacity(n) }).collect();
         let mut anchors = vec![0usize; labelled.len()];
-        let mut titles: Vec<(usize, Vec<f32>)> = (0..scene.groups.len()).map(|g| (g, vec![0.0; n])).collect();
-
-        let mut enc = webp_encoder(w, h, args.quality);
+        let base = card::base(&scene, &fonts, CARD_W, PICTURE_H, args.scale, HINT);
+        let (top, _) = base.picture_rows(PICTURE_H);
+        let path = args.outdir.join(format!("code-graph-3d-{theme}.avif"));
+        let mut enc = card::AvifEncoder::new(&path, base.w, base.h, args.fps, args.crf);
         for f in 0..n {
             let t = f as f32 * dt;
             let shot = story.at(t);
-            let view = shot.view(aspect, SUPERSAMPLE as f32);
-            let px = off.render(&scene.frame(&view, shot.growth, shot.shrink));
-            let rgba = downsample(&px, w * SUPERSAMPLE, h * SUPERSAMPLE, SUPERSAMPLE);
-            enc.add_frame(&rgba, frame_ms[f] as i32).expect("webp frame");
+            let view = shot.view(aspect, aperture_scale);
+            let picture = render(&mut off, &view, shot.growth, shot.shrink);
+            let placed = place_labels(&scene, &view, &labelled, &shot, CARD_W, PICTURE_H, &mut anchors);
+            let labels: Vec<(usize, f32, f32, f32)> =
+                labelled.iter().zip(placed).filter(|(_, p)| p.2 > 0.0).map(|(&i, p)| (i, p.0, p.1, p.2)).collect();
+            let mut frame = base.clone();
+            frame.blit_rows(&picture, top);
+            let overlay = card::Overlay {
+                year: scene.years.iter().take_while(|y| y.1 <= t).last().map(|y| y.0),
+                labels: &labels,
+                title: shot.focus.map(|g| (g, shot.title)),
+            };
+            card::draw_overlay(&mut frame, &scene, &fonts, CARD_W, &overlay);
+            enc.add(&frame.px);
             if let Some(dir) = &args.dump
                 && f % 25 == 0
             {
                 fs::create_dir_all(dir).ok();
-                write_png(&dir.join(format!("{theme}-{f:04}.png")), &rgba, w, h);
-            }
-            if let Some(g) = shot.focus {
-                titles[g].1[f] = shot.title;
-            }
-            let placed = place_labels(&scene, &view, &labelled, &shot, fw, fh, &mut anchors);
-            for (tr, p) in tracks.iter_mut().zip(placed) {
-                tr.frames.push(p);
+                write_png(&dir.join(format!("{theme}-{f:04}.png")), &frame.px, frame.w, frame.h);
             }
         }
-        // the still: one frame, every featured repo labelled, as a single-frame lossy WebP
+        let bytes = enc.finish();
+        eprintln!(
+            "{} ({n} frames, {}x{} at {} fps, {} KiB, {:.1} s)",
+            path.display(),
+            base.w,
+            base.h,
+            args.fps,
+            bytes / 1024,
+            started.elapsed().as_secs_f32()
+        );
+
+        // the still: one frame, every featured repo labelled
         let shot = story.still();
-        let view = shot.view(aspect, SUPERSAMPLE as f32);
-        let px = off.render(&scene.frame(&view, shot.growth, 1.0));
-        let rgba = downsample(&px, w * SUPERSAMPLE, h * SUPERSAMPLE, SUPERSAMPLE);
-        let mut still_enc = webp_encoder(w, h, args.quality.max(80.0));
-        still_enc.add_frame(&rgba, 0).expect("webp frame");
-        let still = still_enc.finalize(1000).expect("webp finalize");
+        let view = shot.view(aspect, aperture_scale);
+        let picture = render(&mut off, &view, shot.growth, 1.0);
         let mut anchors = vec![0usize; labelled.len()];
-        let labels: Vec<(usize, f32, f32)> = place_labels(&scene, &view, &labelled, &shot, fw, fh, &mut anchors)
+        let labels: Vec<(usize, f32, f32)> = place_labels(&scene, &view, &labelled, &shot, CARD_W, PICTURE_H, &mut anchors)
             .into_iter()
             .zip(&labelled)
             .filter(|(p, _)| p.2 > 0.0)
             .map(|(p, &i)| (i, p.0, p.1))
             .collect();
-        let still = overlay::Still { labels: &labels, mime: "image/webp", image: &still };
-        let svg = overlay::still(&scene, w, h, &still, HINT);
+        let webp = webp_still(&picture, pw, ph);
+        if let Some(dir) = &args.dump {
+            write_png(&dir.join(format!("{theme}-still.png")), &picture, pw, ph);
+        }
+        stills.push((theme.clone(), scene, labels, webp));
+    }
+
+    // the still cards: one per theme (for the interactive page) and one with both (for the README)
+    let (cw, chh) = (CARD_W as u32, PICTURE_H as u32);
+    for (theme, scene, labels, webp) in &stills {
+        let still = Still { labels, mime: "image/webp", image: webp };
+        let svg = overlay::still(scene, theme, cw, chh, &still, HINT);
         let path = args.outdir.join(format!("code-graph-3d-still-{theme}.svg"));
         fs::write(&path, &svg).expect("write svg");
-        eprintln!("{} (svg {} KiB)", path.display(), svg.len() / 1024);
-        let webp = enc.finalize(frame_ms[n] as i32).expect("webp finalize");
-        let svg = overlay::animated(&scene, w, h, &frame_ms, &tracks, &titles, "image/webp", &webp, &still, HINT);
-        let path = args.outdir.join(format!("code-graph-3d-{theme}.svg"));
-        fs::write(&path, &svg).expect("write svg");
-        eprintln!(
-            "{} ({n} frames over {:.1} s, webp {} KiB, svg {} KiB, {:.1} s)",
-            path.display(),
-            story.duration,
-            webp.len() / 1024,
-            svg.len() / 1024,
-            started.elapsed().as_secs_f32()
-        );
-
-        if let Some(dir) = &args.dump {
-            write_png(&dir.join(format!("{theme}-still.png")), &rgba, w, h);
-        }
+        eprintln!("{} ({} KiB)", path.display(), svg.len() / 1024);
     }
+    let get = |name: &str| stills.iter().find(|s| s.0 == name).or(stills.first()).expect("no themes");
+    let (d, l) = (get("dark"), get("light"));
+    let svg = overlay::still_adaptive(
+        (&d.1, &Still { labels: &d.2, mime: "image/webp", image: &d.3 }),
+        (&l.1, &Still { labels: &l.2, mime: "image/webp", image: &l.3 }),
+        cw,
+        chh,
+        HINT,
+    );
+    let path = args.outdir.join("code-graph-3d-still.svg");
+    fs::write(&path, &svg).expect("write svg");
+    eprintln!("{} ({} KiB)", path.display(), svg.len() / 1024);
 }
 
 /// Labels for one frame: (x of the text's left end, baseline y, opacity) for each node in

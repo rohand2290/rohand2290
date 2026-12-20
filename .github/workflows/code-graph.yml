@@ -41,7 +41,7 @@ jobs:
         id: stamp
         working-directory: scripts/render3d
         run: |
-          want=$(cat ../../assets/code-graph-3d.json Cargo.lock Cargo.toml $(find src web -type f | LC_ALL=C sort) | sha256sum | cut -d' ' -f1)
+          want=$(cat ../../assets/code-graph-3d.json Cargo.lock Cargo.toml $(find src web fonts -type f | LC_ALL=C sort) | sha256sum | cut -d' ' -f1)
           echo "want=$want" >> "$GITHUB_OUTPUT"
           if [ "$want" = "$(cat ../../assets/code-graph-3d.sha256 2>/dev/null)" ]; then
             echo "render up to date"
@@ -50,9 +50,10 @@ jobs:
           fi
 
       # No GPU on the runner: wgpu renders on Mesa's lavapipe, a software Vulkan driver.
-      - name: Install lavapipe
+      # ffmpeg encodes the frames as AV1 (animated AVIF).
+      - name: Install lavapipe and ffmpeg
         if: steps.stamp.outputs.render == 'true'
-        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends mesa-vulkan-drivers
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends mesa-vulkan-drivers ffmpeg
       - uses: Swatinem/rust-cache@v2
         if: steps.stamp.outputs.render == 'true'
         with:
@@ -64,6 +65,7 @@ jobs:
         env:
           WGPU_BACKEND: vulkan
         run: |
+          ffmpeg -hide_banner -encoders | grep -iE 'svtav1|aom-av1'
           cargo run --release --locked --manifest-path scripts/render3d/Cargo.toml -- assets/code-graph-3d.json assets
           echo "${{ steps.stamp.outputs.want }}" > assets/code-graph-3d.sha256
 
