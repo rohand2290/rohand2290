@@ -178,6 +178,7 @@ pub fn animated(
     titles: &[(usize, Vec<f32>)], // group index, its title's opacity in each frame
     mime: &str,
     image: &[u8],
+    still: &Still,
     hint: &str,
 ) -> String {
     let t = &scene.theme;
@@ -185,6 +186,12 @@ pub fn animated(
     let dur = frame_ms[n];
     let frame_at = |secs: f32| frame_ms.partition_point(|&ms| (ms as f32) <= secs * 1000.0).saturating_sub(1).min(n - 1);
     let mut p = Page::open(scene, img_w, img_h, FOOTER_H, &format!("3D spectral code graph of {} repositories", scene.graph.meta.repos));
+    // Both versions live in this one file and the viewer's reduced-motion setting picks one.
+    // (A <picture> source can't do the picking: GitHub rewrites README <source> media queries
+    // to follow its own theme setting, which breaks any that also test prefers-reduced-motion.)
+    p.out.push_str(
+        r#"<style>.still{display:none}@media (prefers-reduced-motion:reduce){.motion{display:none}.still{display:inline}}</style><g class="motion">"#,
+    );
 
     // year counter: each year shows from its first project until the next year's
     for (k, &(year, start)) in scene.years.iter().enumerate() {
@@ -238,14 +245,22 @@ pub fn animated(
         );
     }
 
+    p.out.push_str(r#"</g><g class="still">"#);
+    still_body(&mut p, scene, img_w, still);
+    p.out.push_str("</g>");
     p.footer(scene, hint);
     p.close()
 }
 
-/// The still version, for people who prefer reduced motion.
-pub fn still(scene: &Scene, img_w: u32, img_h: u32, labels: &[(usize, f32, f32)], mime: &str, image: &[u8], hint: &str) -> String {
+/// One rendered frame with its featured repos labelled, for people who prefer reduced motion.
+pub struct Still<'a> {
+    pub labels: &'a [(usize, f32, f32)],
+    pub mime: &'a str,
+    pub image: &'a [u8],
+}
+
+fn still_body(p: &mut Page, scene: &Scene, img_w: u32, still: &Still) {
     let t = &scene.theme;
-    let mut p = Page::open(scene, img_w, img_h, FOOTER_H, &format!("3D spectral code graph of {} repositories", scene.graph.meta.repos));
     if let Some((year, _)) = scene.years.last() {
         let _ = write!(
             p.out,
@@ -254,8 +269,8 @@ pub fn still(scene: &Scene, img_w: u32, img_h: u32, labels: &[(usize, f32, f32)]
             t.faint
         );
     }
-    p.image(mime, image);
-    for &(node, x, y) in labels {
+    p.image(still.mime, still.image);
+    for &(node, x, y) in still.labels {
         let (size, fill, name) = label(scene, node);
         let _ = write!(
             p.out,
@@ -263,6 +278,12 @@ pub fn still(scene: &Scene, img_w: u32, img_h: u32, labels: &[(usize, f32, f32)]
             y + HEADER
         );
     }
+}
+
+/// The still version on its own (the interactive page shows it where WebGPU and WebGL2 are missing).
+pub fn still(scene: &Scene, img_w: u32, img_h: u32, still: &Still, hint: &str) -> String {
+    let mut p = Page::open(scene, img_w, img_h, FOOTER_H, &format!("3D spectral code graph of {} repositories", scene.graph.meta.repos));
+    still_body(&mut p, scene, img_w, still);
     p.footer(scene, hint);
     p.close()
 }

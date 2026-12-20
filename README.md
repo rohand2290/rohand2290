@@ -12,8 +12,6 @@
 
 <a href="https://rdesh.xyz/rohand2290/">
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/code-graph-3d-still-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/code-graph-3d-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/code-graph-3d-dark.svg">
   <img src="assets/code-graph-3d-light.svg" width="100%" alt="Animated 3D graph of my projects since 2019, linked to the languages they are written in and grouped into spectral clusters. It grows in the order the projects were made, then the camera visits each cluster in turn.">
 </picture>

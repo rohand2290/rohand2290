@@ -215,8 +215,28 @@ fn main() {
                 tr.frames.push(p);
             }
         }
+        // the still: one frame, every featured repo labelled, as a single-frame lossy WebP
+        let shot = story.still();
+        let view = shot.view(aspect, SUPERSAMPLE as f32);
+        let px = off.render(&scene.frame(&view, shot.growth, 1.0));
+        let rgba = downsample(&px, w * SUPERSAMPLE, h * SUPERSAMPLE, SUPERSAMPLE);
+        let mut still_enc = webp_encoder(w, h, args.quality.max(80.0));
+        still_enc.add_frame(&rgba, 0).expect("webp frame");
+        let still = still_enc.finalize(1000).expect("webp finalize");
+        let mut anchors = vec![0usize; labelled.len()];
+        let labels: Vec<(usize, f32, f32)> = place_labels(&scene, &view, &labelled, &shot, fw, fh, &mut anchors)
+            .into_iter()
+            .zip(&labelled)
+            .filter(|(p, _)| p.2 > 0.0)
+            .map(|(p, &i)| (i, p.0, p.1))
+            .collect();
+        let still = overlay::Still { labels: &labels, mime: "image/webp", image: &still };
+        let svg = overlay::still(&scene, w, h, &still, HINT);
+        let path = args.outdir.join(format!("code-graph-3d-still-{theme}.svg"));
+        fs::write(&path, &svg).expect("write svg");
+        eprintln!("{} (svg {} KiB)", path.display(), svg.len() / 1024);
         let webp = enc.finalize(frame_ms[n] as i32).expect("webp finalize");
-        let svg = overlay::animated(&scene, w, h, &frame_ms, &tracks, &titles, "image/webp", &webp, HINT);
+        let svg = overlay::animated(&scene, w, h, &frame_ms, &tracks, &titles, "image/webp", &webp, &still, HINT);
         let path = args.outdir.join(format!("code-graph-3d-{theme}.svg"));
         fs::write(&path, &svg).expect("write svg");
         eprintln!(
@@ -228,25 +248,6 @@ fn main() {
             started.elapsed().as_secs_f32()
         );
 
-        // the still: one frame, every featured repo labelled, as a single-frame lossy WebP
-        let shot = story.still();
-        let view = shot.view(aspect, SUPERSAMPLE as f32);
-        let px = off.render(&scene.frame(&view, shot.growth, 1.0));
-        let rgba = downsample(&px, w * SUPERSAMPLE, h * SUPERSAMPLE, SUPERSAMPLE);
-        let mut enc = webp_encoder(w, h, args.quality.max(80.0));
-        enc.add_frame(&rgba, 0).expect("webp frame");
-        let still = enc.finalize(1000).expect("webp finalize");
-        let mut anchors = vec![0usize; labelled.len()];
-        let labels: Vec<(usize, f32, f32)> = place_labels(&scene, &view, &labelled, &shot, fw, fh, &mut anchors)
-            .into_iter()
-            .zip(&labelled)
-            .filter(|(p, _)| p.2 > 0.0)
-            .map(|(p, &i)| (i, p.0, p.1))
-            .collect();
-        let svg = overlay::still(&scene, w, h, &labels, "image/webp", &still, HINT);
-        let path = args.outdir.join(format!("code-graph-3d-still-{theme}.svg"));
-        fs::write(&path, &svg).expect("write svg");
-        eprintln!("{} (svg {} KiB)", path.display(), svg.len() / 1024);
         if let Some(dir) = &args.dump {
             write_png(&dir.join(format!("{theme}-still.png")), &rgba, w, h);
         }
